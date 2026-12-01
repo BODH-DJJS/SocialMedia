@@ -1,0 +1,113 @@
+import 'dart:convert';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart' show kIsWeb, debugPrint;
+import 'package:http/http.dart' as http;
+import 'api_service.dart';
+
+class FcmService {
+  static const String _vapidKey =
+      'BEQb-ydWPVEhGh2jHImmVYMptZJXv2YC-LMnD9746zcmmDOrUnAtE4EICrGnrmfoKM7yUdQE4EldjFC8RbhZnGA';
+
+  static const FirebaseOptions _webOptions = FirebaseOptions(
+    apiKey: 'AIzaSyAqeAF5IhFIpVbUR2gsJ_Pao2mIH9wIn1U',
+    authDomain: 'bodh-social-media.firebaseapp.com',
+    projectId: 'bodh-social-media',
+    storageBucket: 'bodh-social-media.firebasestorage.app',
+    messagingSenderId: '1078219993065',
+    appId: '1:1078219993065:web:5bad710b73e75457b52578',
+  );
+
+  static bool _initialized = false;
+
+  static Future<void> initialize() async {
+    if (_initialized) return;
+    try {
+      if (kIsWeb) {
+        await Firebase.initializeApp(options: _webOptions);
+      } else {
+        await Firebase.initializeApp();
+      }
+      _initialized = true;
+    } catch (e) {
+      debugPrint('⚠️ [FCM Init Error]: $e');
+    }
+  }
+
+  /// Requests permission, fetches the FCM token, and saves it for [userEmail].
+  static Future<String?> registerTokenForUser(
+    String userEmail, {
+    void Function(String title, String body)? onForegroundMessage,
+  }) async {
+    final cleanEmail = userEmail.trim().toLowerCase();
+    if (cleanEmail.isEmpty) return null;
+
+    await initialize();
+    if (!_initialized) return null;
+
+    try {
+      final messaging = FirebaseMessaging.instance;
+      final settings = await messaging.requestPermission(
+        alert: true,
+        badge: true,
+        sound: true,
+      );
+
+      if (settings.authorizationStatus == AuthorizationStatus.denied) {
+        debugPrint('ℹ️ [FCM] Notification permission denied by user.');
+        return null;
+      }
+
+      final token = kIsWeb
+          ? await messaging.getToken(vapidKey: _vapidKey)
+          : await messaging.getToken();
+
+      if (token != null && token.isNotEmpty) {
+        await _saveTokenToBackend(cleanEmail, token);
+      }
+
+      messaging.onTokenRefresh.listen((newToken) {
+        if (newToken.isNotEmpty) {
+          _saveTokenToBackend(cleanEmail, newToken);
+        }
+      });
+
+      if (onForegroundMessage != null) {
+        FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+          final title = message.notification?.title ??
+              message.data['title']?.toString() ??
+              'BODH Social Media';
+          final body = message.notification?.body ??
+              message.data['body']?.toString() ??
+              '';
+          onForegroundMessage(title, body);
+        });
+      }
+
+      return token;
+    } catch (e) {
+      debugPrint('⚠️ [FCM Token Error]: $e');
+      return null;
+    }
+  }
+
+  static Future<void> _saveTokenToBackend(String email, String token) async {
+    try {
+      // Save to Supabase users table (if fcm_token column exists) and/or Apps Script
+      await http.post(
+        Uri.parse(ApiService.scriptUrl),
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8',
+          'Accept': 'application/json',
+        },
+        body: json.encode({
+          'action': 'saveFcmToken',
+          'email': email,
+          'fcmToken': token,
+        }),
+      );
+    } catch (e) {
+      debugPrint('⚠️ [FCM Save Token Error]: $e');
+    }
+  }
+}

@@ -11,6 +11,7 @@ import '../models/event.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dev_pipeline_screen.dart';
 import '../utils/due_date_utils.dart';
+import '../services/fcm_service.dart';
 
 class DashboardScreen extends StatefulWidget {
   final String? initialTab;
@@ -130,6 +131,21 @@ class _DashboardScreenState extends State<DashboardScreen>
       if (auth.role.toLowerCase() == 'admin') {
         if (provider.users.isEmpty) provider.fetchUsers();
         if (provider.spocs.isEmpty) provider.fetchBranchSPOCs();
+      }
+      if (auth.username.isNotEmpty) {
+        FcmService.registerTokenForUser(
+          auth.username,
+          onForegroundMessage: (title, body) {
+            if (!mounted) return;
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(body.isNotEmpty ? '$title: $body' : title),
+                duration: const Duration(seconds: 5),
+                behavior: SnackBarBehavior.floating,
+              ),
+            );
+          },
+        );
       }
     });
   }
