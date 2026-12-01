@@ -19,6 +19,8 @@ class FcmService {
   );
 
   static bool _initialized = false;
+  static String? lastToken;
+  static String? lastError;
 
   static Future<void> initialize() async {
     if (_initialized) return;
@@ -54,6 +56,7 @@ class FcmService {
       );
 
       if (settings.authorizationStatus == AuthorizationStatus.denied) {
+        lastError = 'Permission denied';
         debugPrint('ℹ️ [FCM] Notification permission denied by user.');
         return null;
       }
@@ -63,6 +66,8 @@ class FcmService {
           : await messaging.getToken();
 
       if (token != null && token.isNotEmpty) {
+        lastToken = token;
+        lastError = null;
         await _saveTokenToBackend(cleanEmail, token);
       }
 
