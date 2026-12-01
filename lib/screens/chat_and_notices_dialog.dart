@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../services/api_service.dart';
+import '../services/fcm_service.dart';
 
 class ChatAndNoticesDialog extends StatefulWidget {
   final String currentUserEmail;
@@ -280,6 +281,35 @@ class _ChatAndNoticesDialogState extends State<ChatAndNoticesDialog>
                         Tab(icon: Icon(Icons.campaign), text: 'Notices'),
                       ],
                     ),
+                  ),
+                  IconButton(
+                    icon: Icon(
+                      FcmService.lastToken != null
+                          ? Icons.notifications_active
+                          : Icons.notifications_off,
+                      color: FcmService.lastToken != null
+                          ? Colors.amber
+                          : Colors.white70,
+                    ),
+                    tooltip: FcmService.lastToken != null
+                        ? 'Push Notifications Active'
+                        : 'Enable Push Notifications',
+                    onPressed: () async {
+                      final token = await FcmService.registerTokenForUser(
+                        widget.currentUserEmail,
+                      );
+                      if (!mounted) return;
+                      setState(() {});
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            token != null
+                                ? 'Push notifications enabled!'
+                                : 'Could not enable push: ${FcmService.lastError ?? "Check browser site permissions"}',
+                          ),
+                        ),
+                      );
+                    },
                   ),
                   IconButton(
                     icon: const Icon(Icons.close, color: Colors.white),
