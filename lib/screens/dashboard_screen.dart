@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'dart:html' as html;
+import '../utils/web_helpers.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
 import 'dart:async';
@@ -73,7 +73,7 @@ class _DashboardScreenState extends State<DashboardScreen>
     try {
       final tabName = _getTabName(_currentIndex);
       final pipelineName = index == 1 ? 'dev' : 'social';
-      html.window.history.replaceState(null, '', '#/dashboard?pipeline=$pipelineName&tab=$tabName');
+      replaceBrowserUrl('#/dashboard?pipeline=$pipelineName&tab=$tabName');
     } catch (_) {}
   }
 
@@ -86,7 +86,7 @@ class _DashboardScreenState extends State<DashboardScreen>
     try {
       final tabName = _getTabName(index);
       final pipelineName = _activePipelineIndex == 1 ? 'dev' : 'social';
-      html.window.history.replaceState(null, '', '#/dashboard?pipeline=$pipelineName&tab=$tabName');
+      replaceBrowserUrl('#/dashboard?pipeline=$pipelineName&tab=$tabName');
     } catch (_) {}
   }
 
@@ -3058,7 +3058,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                       leading: const Icon(Icons.folder, color: Colors.blue),
                       title: const Text('Open Date Folder', style: TextStyle(color: Colors.blue, decoration: TextDecoration.underline)),
                       onTap: () {
-                        html.window.open(folderLink, '_blank');
+                        openUrlInNewTab(folderLink);
                       },
                     ),
                     const Divider(),
@@ -3138,7 +3138,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                 icon: const Icon(Icons.description, color: Colors.blue),
                                 tooltip: 'Open ${t.stage} Doc',
                                 onPressed: () {
-                                  html.window.open(t.docLink, '_blank');
+                                  openUrlInNewTab(t.docLink);
                                 },
                               )
                             : null,
@@ -3816,42 +3816,7 @@ class _DashboardScreenState extends State<DashboardScreen>
 
   void _openInNewTab(String path) {
     _lastNewTabClick = DateTime.now();
-    try {
-      final currentUri = Uri.parse(html.window.location.href);
-      final newUrl = currentUri.replace(
-        fragment: path,
-        queryParameters: {},
-      ).toString();
-
-      final isMac = html.window.navigator.platform?.toUpperCase().contains('MAC') ?? false;
-
-      // 1. Create a native anchor element attached to DOM
-      final anchor = html.AnchorElement(href: newUrl)
-        ..target = '_blank'
-        ..rel = 'noopener noreferrer'
-        ..style.display = 'none';
-      html.document.body?.append(anchor);
-
-      // 2. Dispatch simulated Ctrl+Click (or Cmd+Click on Mac) so the browser opens it in a background tab
-      final mouseEvent = html.MouseEvent(
-        'click',
-        canBubble: true,
-        cancelable: true,
-        view: html.window,
-        ctrlKey: !isMac,
-        metaKey: isMac,
-      );
-
-      final dispatched = anchor.dispatchEvent(mouseEvent);
-      anchor.remove();
-
-      // Fallback if browser blocked the synthetic event
-      if (!dispatched) {
-        html.window.open(newUrl, '_blank');
-      }
-    } catch (_) {
-      html.window.open('#$path', '_blank');
-    }
+    openRouteInNewTab(path);
   }
 
   void _showPipelineTaskContextMenu(
@@ -4144,7 +4109,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                             IconButton(
                               icon: const Icon(Icons.folder, size: 18, color: Colors.blue),
                               tooltip: 'Open Date Folder',
-                              onPressed: () => html.window.open(pLink, '_blank'),
+                              onPressed: () => openUrlInNewTab(pLink),
                             ),
                         ],
                       ),

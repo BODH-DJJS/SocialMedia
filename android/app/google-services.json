@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1078219993065",
+    "project_id": "bodh-social-media",
+    "storage_bucket": "bodh-social-media.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1078219993065:android:5d560a1d83550a96b52578",
+        "android_client_info": {
+          "package_name": "com.example.bodh_social_media"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCStlulBm3P9IE0TtlzhToiMhqQfwYTo_8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
