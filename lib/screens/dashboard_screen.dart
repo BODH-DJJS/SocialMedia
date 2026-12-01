@@ -12,6 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'dev_pipeline_screen.dart';
 import '../utils/due_date_utils.dart';
 import '../services/fcm_service.dart';
+import 'chat_and_notices_dialog.dart';
 
 class DashboardScreen extends StatefulWidget {
   final String? initialTab;
@@ -306,6 +307,22 @@ class _DashboardScreenState extends State<DashboardScreen>
                 )
                 : null,
         actions: [
+          IconButton(
+            icon: const Icon(Icons.chat_bubble_outline),
+            tooltip: 'Chat & Notices',
+            onPressed: () {
+              final users = context.read<EventProvider>().users;
+              showDialog(
+                context: context,
+                builder: (_) => ChatAndNoticesDialog(
+                  currentUserEmail: auth.username,
+                  currentUserName: auth.username,
+                  isAdmin: isAdmin,
+                  users: users,
+                ),
+              );
+            },
+          ),
           if (isAdmin && _currentIndex == 2) ...[
             Container(
               width: 220,

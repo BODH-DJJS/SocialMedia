@@ -157,6 +157,22 @@ function doPost(e) {
       }
     } else if (action === 'getDashboardStats') {
       return respond(handleGetDashboardStats());
+    } else if (action === 'saveFcmToken') {
+      return respond(handleSaveFcmToken(payload));
+    } else if (action === 'sendFcmPush') {
+      return respond(handleSendFcmPush(payload));
+    } else if (action === 'sendChatMessage') {
+      return respond(handleSendChatMessage(payload));
+    } else if (action === 'getChatMessages') {
+      return respond(handleGetChatMessages(payload));
+    } else if (action === 'sendBroadcast') {
+      return respond(handleSendBroadcast(payload));
+    } else if (action === 'getAnnouncements') {
+      return respond(handleGetAnnouncements(payload));
+    } else if (action === 'respondAnnouncement') {
+      return respond(handleRespondAnnouncement(payload));
+    } else if (action === 'getAnnouncementResponses') {
+      return respond(handleGetAnnouncementResponses(payload));
     } else if (action === 'getUsers') {
       return respond(handleGetUsers());
     } else if (action === 'getBranchSPOCs') {
@@ -5174,3 +5190,322 @@ function syncSupabaseUpdatesToSheet() {
 
 
 
+
+
+// ============================================================================
+// FIREBASE CLOUD MESSAGING (FCM HTTP v1)
+// ============================================================================
+var FCM_PROJECT_ID = 'bodh-social-media';
+var FCM_CLIENT_EMAIL = 'firebase-adminsdk-fbsvc@bodh-social-media.iam.gserviceaccount.com';
+var FCM_PRIVATE_KEY = '-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDIUf7NKgluRKKz\n9nMaa34+zUgWrDPjcOjHcMnvbRhXtlXVhBny/Hv252XMUYL8lys6OZ+r1kTS7MWK\ncHGxtBHD617Mq4j6je+W2oF4EV1F4exhchkWQTMcu5gdc+Eh6Qr5unMszor7m+RL\nKf615ItzPYvJQPe2aDqn09mGle6KaTm0edkLChPHNSzPa86/j+Om/SGJUbjOu2cw\n64Frwg66QI82/kb1RmTAxLjETDznU0J3tNzzJcdKrIHK7Cvu4Fqi+/vWFfAlXIKt\nGpSCQQl1M3L8ru+xLBPX78Mqxy0jd8JaWEh+G5Ex8UGp7H4XHgAj66D4akzxE8ju\nkYQSWx6tAgMBAAECggEAAne+fiSAE/H9zufawL28E6XyFd1FB3ulButcGXy0jKz1\nhnDmVgw2/oMPXLRtLMLebV2fzsRlQRAqbPhp1PXyR3zfhqv7j4vzYBv8N+qIxaQU\np2pwqGrz+zjWZa/STSCWNpBcDsJE12oIWqnNnD3E1tUYursijCeVaBDyxTI2RrBl\niuE0Ay87++gKbHhC9sJA98CUJb9lROUyXMUbKz94nSBWD+sSwD6il/2DfaAlNUfw\n8oCB+jG767UKEom/I3JzqeorIOxToE/uTh67SLuudPzLef7CXaUHHn/LkFSe9qnl\nvYgNQ83LEyTPmOHzVF21GrmG1dc6FSYenxgPQDsmMwKBgQDqQf0bIQ9fJrarTMkE\n4LO0utKwcykDwswXmKzxaX4t9H/AS0A63ZMYVGEe9XOu9uaNfiFYGeHuB7lggx2n\npen4NKBBD7bKrW6Ul7JLE+n6XCgmjrXZDuuW23VoS9ovlQNoW08jYYOAknZflI4u\nA7rVvB4zFprLY6BMwWgxIEtalwKBgQDa6aU9YIhIrdnVZNLrKHp0btNi7nTuhesG\nXsGP2wB7fEUIOJS/uIjLsBON6gr1ksQ1gbhiQespxeU7ASdlxAWcT++f7zgwFoHW\nQDPMYxIpYslfqYouhya7fBdVbECXHi3+qCrNlT6S1gsWNMwysp+P8obyVj5em1U5\nKxWFJBHNWwKBgHmYWysT1AjN7Y+pQca4ZE9xkh9pB2ceXBX7d/mvioGMIivMY8Cq\ndsnwMqGBQtUU78OOLvyuIqoNdFn2dRQqePIPTwe2gmld8MJMo414/sCnyWeKODY9\nGmip7Z1/kfeU37nxe3igC0RXwf4G/G5CHV8IUJywJRVh1zlAQzcMzlBtAoGAKwGZ\nt8weGgEleVm8YfxqyjL3jkkAadefS3oUFrnUh23rdej/uAZ9wV5PCSNAkewKZeSd\nH5iJpYQ+O3BHmCOBYqsFjWsGo9PYIAou4ulXqQ/CNevtvKRKhKylPN/udIG2UYAi\nII9AYsJwHSW0NAWJeVMRFczBpf5oKLoBGU3zvV8CgYEAp5uRlhEVfpGeUSFPFl6u\ncBUtTzJi8omUH30DZ46Iqvj5dXYAFZ73PvOppzmKZ4DS0qA8+6+MzAVftynsdsKc\nKxppJXcz++4Q603BA/XmlpAQIjd5fCF9+W0jIV4zf8Q84t0RrluBJ/kDwdjokxW0\ny97LsjWnnSQQIUv0ITluMBY=\n-----END PRIVATE KEY-----\n';
+
+function handleSaveFcmToken(payload) {
+  var email = (payload.email || '').toString().trim().toLowerCase();
+  var token = (payload.fcmToken || '').toString().trim();
+  if (!email || !token) return { success: false, message: 'Missing email or fcmToken' };
+
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('Users');
+  if (!sheet) return { success: false, message: 'Users sheet not found' };
+
+  var data = sheet.getDataRange().getValues();
+  if (data.length === 0) return { success: false, message: 'Users sheet is empty' };
+
+  var headers = data[0];
+  var emailCol = headers.indexOf('Email');
+  if (emailCol === -1) return { success: false, message: 'Email column not found' };
+
+  var tokenCol = headers.indexOf('FCMToken');
+  if (tokenCol === -1) {
+    tokenCol = headers.length;
+    sheet.getRange(1, tokenCol + 1).setValue('FCMToken');
+  }
+
+  for (var i = 1; i < data.length; i++) {
+    var rowEmail = (data[i][emailCol] || '').toString().trim().toLowerCase();
+    if (rowEmail === email) {
+      sheet.getRange(i + 1, tokenCol + 1).setValue(token);
+      return { success: true };
+    }
+  }
+  return { success: false, message: 'User not found' };
+}
+
+function getFcmAccessToken_() {
+  var cache = CacheService.getScriptCache();
+  var cached = cache.get('fcm_oauth_token');
+  if (cached) return cached;
+
+  var now = Math.floor(Date.now() / 1000);
+  var header = Utilities.base64EncodeWebSafe(JSON.stringify({ alg: 'RS256', typ: 'JWT' })).replace(/=+$/, '');
+  var claim = Utilities.base64EncodeWebSafe(JSON.stringify({
+    iss: FCM_CLIENT_EMAIL,
+    scope: 'https://www.googleapis.com/auth/firebase.messaging',
+    aud: 'https://oauth2.googleapis.com/token',
+    exp: now + 3600,
+    iat: now
+  })).replace(/=+$/, '');
+
+  var signatureInput = header + '.' + claim;
+  var signatureBytes = Utilities.computeRsaSha256Signature(signatureInput, FCM_PRIVATE_KEY);
+  var signature = Utilities.base64EncodeWebSafe(signatureBytes).replace(/=+$/, '');
+  var jwt = signatureInput + '.' + signature;
+
+  var resp = UrlFetchApp.fetch('https://oauth2.googleapis.com/token', {
+    method: 'post',
+    payload: {
+      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+      assertion: jwt
+    },
+    muteHttpExceptions: true
+  });
+  var jsonResp = JSON.parse(resp.getContentText());
+  if (jsonResp.access_token) {
+    cache.put('fcm_oauth_token', jsonResp.access_token, 3000);
+    return jsonResp.access_token;
+  }
+  throw new Error('Failed to get FCM OAuth token: ' + resp.getContentText());
+}
+
+function sendFcmPushToToken_(token, title, body, data) {
+  if (!token) return false;
+  var accessToken = getFcmAccessToken_();
+  var url = 'https://fcm.googleapis.com/v1/projects/' + FCM_PROJECT_ID + '/messages:send';
+  var messagePayload = {
+    message: {
+      token: token,
+      notification: {
+        title: title || 'BODH Social Media',
+        body: body || ''
+      },
+      data: data || {}
+    }
+  };
+  var resp = UrlFetchApp.fetch(url, {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { Authorization: 'Bearer ' + accessToken },
+    payload: JSON.stringify(messagePayload),
+    muteHttpExceptions: true
+  });
+  return resp.getResponseCode() === 200;
+}
+
+function handleSendFcmPush(payload) {
+  var title = payload.title || 'BODH Social Media';
+  var body = payload.body || '';
+  var data = payload.data || {};
+  var targetEmails = [];
+  if (payload.email) targetEmails.push(payload.email.toString().trim().toLowerCase());
+  if (Array.isArray(payload.emails)) {
+    payload.emails.forEach(function (e) {
+      if (e) targetEmails.push(e.toString().trim().toLowerCase());
+    });
+  }
+  if (targetEmails.length === 0) return { success: false, message: 'No target email provided' };
+
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('Users');
+  if (!sheet) return { success: false, message: 'Users sheet not found' };
+
+  var rows = sheet.getDataRange().getValues();
+  var headers = rows[0];
+  var emailCol = headers.indexOf('Email');
+  var tokenCol = headers.indexOf('FCMToken');
+  if (emailCol === -1 || tokenCol === -1) {
+    return { success: false, message: 'Email or FCMToken column missing' };
+  }
+
+  var sent = 0;
+  for (var i = 1; i < rows.length; i++) {
+    var rowEmail = (rows[i][emailCol] || '').toString().trim().toLowerCase();
+    var token = (rows[i][tokenCol] || '').toString().trim();
+    if (token && targetEmails.indexOf(rowEmail) !== -1) {
+      if (sendFcmPushToToken_(token, title, body, data)) {
+        sent++;
+      }
+    }
+  }
+  return { success: true, sent: sent };
+}
+
+
+// ============================================================================
+// 1-TO-1 CHAT & ADMIN BROADCASTS WITH CONFIRMATION TRACKING
+// ============================================================================
+function getOrCreateSheet_(name, headers) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName(name);
+  if (!sheet) {
+    sheet = ss.insertSheet(name);
+    sheet.appendRow(headers);
+  }
+  return sheet;
+}
+
+function handleSendChatMessage(payload) {
+  var senderEmail = (payload.senderEmail || '').toString().trim().toLowerCase();
+  var senderName = (payload.senderName || senderEmail).toString().trim();
+  var receiverEmail = (payload.receiverEmail || '').toString().trim().toLowerCase();
+  var message = (payload.message || '').toString().trim();
+  if (!senderEmail || !receiverEmail || !message) {
+    return { success: false, message: 'Missing senderEmail, receiverEmail, or message' };
+  }
+
+  var sheet = getOrCreateSheet_('Messages', ['Timestamp', 'SenderEmail', 'SenderName', 'ReceiverEmail', 'Message']);
+  var ts = new Date().toISOString();
+  sheet.appendRow([ts, senderEmail, senderName, receiverEmail, message]);
+
+  // Trigger instant FCM push to receiver
+  try {
+    handleSendFcmPush({
+      email: receiverEmail,
+      title: 'Message from ' + senderName,
+      body: message,
+      data: { type: 'chat', senderEmail: senderEmail }
+    });
+  } catch (e) {}
+
+  return { success: true, timestamp: ts };
+}
+
+function handleGetChatMessages(payload) {
+  var userEmail = (payload.userEmail || '').toString().trim().toLowerCase();
+  var otherEmail = (payload.otherEmail || '').toString().trim().toLowerCase();
+  if (!userEmail) return { success: false, messages: [] };
+
+  var sheet = getOrCreateSheet_('Messages', ['Timestamp', 'SenderEmail', 'SenderName', 'ReceiverEmail', 'Message']);
+  var rows = sheet.getDataRange().getValues();
+  var result = [];
+  for (var i = 1; i < rows.length; i++) {
+    var ts = rows[i][0] ? rows[i][0].toString() : '';
+    var sEmail = (rows[i][1] || '').toString().trim().toLowerCase();
+    var sName = (rows[i][2] || '').toString().trim();
+    var rEmail = (rows[i][3] || '').toString().trim().toLowerCase();
+    var msg = (rows[i][4] || '').toString();
+
+    var matches = otherEmail
+      ? ((sEmail === userEmail && rEmail === otherEmail) || (sEmail === otherEmail && rEmail === userEmail))
+      : (sEmail === userEmail || rEmail === userEmail);
+
+    if (matches) {
+      result.push({
+        timestamp: ts,
+        senderEmail: sEmail,
+        senderName: sName,
+        receiverEmail: rEmail,
+        message: msg
+      });
+    }
+  }
+  return { success: true, messages: result };
+}
+
+function handleSendBroadcast(payload) {
+  var title = (payload.title || 'Announcement').toString().trim();
+  var message = (payload.message || '').toString().trim();
+  var requireConfirmation = payload.requireConfirmation === true;
+  var createdBy = (payload.createdBy || 'Admin').toString().trim();
+  if (!message) return { success: false, message: 'Message is required' };
+
+  var id = 'ANN-' + Date.now();
+  var ts = new Date().toISOString();
+  var sheet = getOrCreateSheet_('Announcements', ['ID', 'Timestamp', 'Title', 'Message', 'RequireConfirmation', 'CreatedBy']);
+  sheet.appendRow([id, ts, title, message, requireConfirmation ? 'TRUE' : 'FALSE', createdBy]);
+
+  // Send FCM push to all users with an FCMToken
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var usersSheet = ss.getSheetByName('Users');
+  var sent = 0;
+  if (usersSheet) {
+    var rows = usersSheet.getDataRange().getValues();
+    var headers = rows[0];
+    var tokenCol = headers.indexOf('FCMToken');
+    if (tokenCol !== -1) {
+      for (var i = 1; i < rows.length; i++) {
+        var token = (rows[i][tokenCol] || '').toString().trim();
+        if (token) {
+          try {
+            if (sendFcmPushToToken_(token, title, message, { type: 'broadcast', announcementId: id })) {
+              sent++;
+            }
+          } catch (e) {}
+        }
+      }
+    }
+  }
+  return { success: true, id: id, sent: sent };
+}
+
+function handleGetAnnouncements(payload) {
+  var userEmail = (payload.userEmail || '').toString().trim().toLowerCase();
+  var annSheet = getOrCreateSheet_('Announcements', ['ID', 'Timestamp', 'Title', 'Message', 'RequireConfirmation', 'CreatedBy']);
+  var respSheet = getOrCreateSheet_('AnnouncementResponses', ['AnnouncementID', 'UserEmail', 'UserName', 'Status', 'Timestamp']);
+
+  var respRows = respSheet.getDataRange().getValues();
+  var myResponses = {};
+  for (var r = 1; r < respRows.length; r++) {
+    var aId = (respRows[r][0] || '').toString().trim();
+    var uEmail = (respRows[r][1] || '').toString().trim().toLowerCase();
+    if (userEmail && uEmail === userEmail) {
+      myResponses[aId] = (respRows[r][3] || '').toString().trim();
+    }
+  }
+
+  var rows = annSheet.getDataRange().getValues();
+  var list = [];
+  for (var i = rows.length - 1; i >= 1; i--) {
+    var id = (rows[i][0] || '').toString().trim();
+    list.push({
+      id: id,
+      timestamp: rows[i][1] ? rows[i][1].toString() : '',
+      title: (rows[i][2] || '').toString(),
+      message: (rows[i][3] || '').toString(),
+      requireConfirmation: (rows[i][4] || '').toString().toUpperCase() === 'TRUE',
+      createdBy: (rows[i][5] || '').toString(),
+      myResponse: myResponses[id] || ''
+    });
+  }
+  return { success: true, announcements: list };
+}
+
+function handleRespondAnnouncement(payload) {
+  var id = (payload.announcementId || '').toString().trim();
+  var userEmail = (payload.userEmail || '').toString().trim().toLowerCase();
+  var userName = (payload.userName || userEmail).toString().trim();
+  var status = (payload.status || 'Confirmed').toString().trim();
+  if (!id || !userEmail) return { success: false, message: 'Missing announcementId or userEmail' };
+
+  var sheet = getOrCreateSheet_('AnnouncementResponses', ['AnnouncementID', 'UserEmail', 'UserName', 'Status', 'Timestamp']);
+  var rows = sheet.getDataRange().getValues();
+  var ts = new Date().toISOString();
+  for (var i = 1; i < rows.length; i++) {
+    if ((rows[i][0] || '').toString().trim() === id && (rows[i][1] || '').toString().trim().toLowerCase() === userEmail) {
+      sheet.getRange(i + 1, 4).setValue(status);
+      sheet.getRange(i + 1, 5).setValue(ts);
+      return { success: true };
+    }
+  }
+  sheet.appendRow([id, userEmail, userName, status, ts]);
+  return { success: true };
+}
+
+function handleGetAnnouncementResponses(payload) {
+  var id = (payload.announcementId || '').toString().trim();
+  if (!id) return { success: false, responses: [] };
+
+  var sheet = getOrCreateSheet_('AnnouncementResponses', ['AnnouncementID', 'UserEmail', 'UserName', 'Status', 'Timestamp']);
+  var rows = sheet.getDataRange().getValues();
+  var responses = [];
+  for (var i = 1; i < rows.length; i++) {
+    if ((rows[i][0] || '').toString().trim() === id) {
+      responses.push({
+        userEmail: (rows[i][1] || '').toString().trim().toLowerCase(),
+        userName: (rows[i][2] || '').toString().trim(),
+        status: (rows[i][3] || '').toString().trim(),
+        timestamp: rows[i][4] ? rows[i][4].toString() : ''
+      });
+    }
+  }
+  return { success: true, responses: responses };
+}
