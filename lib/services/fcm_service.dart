@@ -32,6 +32,7 @@ class FcmService {
       }
       _initialized = true;
     } catch (e) {
+      lastError = 'Init error: $e';
       debugPrint('⚠️ [FCM Init Error]: $e');
     }
   }
@@ -91,6 +92,7 @@ class FcmService {
 
       return token;
     } catch (e) {
+      lastError = e.toString();
       debugPrint('⚠️ [FCM Token Error]: $e');
       return null;
     }
