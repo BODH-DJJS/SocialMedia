@@ -510,6 +510,24 @@ class ApiService {
     if (tasks.isEmpty) return true;
     final uri = Uri.parse('$supabaseUrl/rest/v1/tasks?on_conflict=task_id');
     try {
+      // Clean up any stale task_ids from prior group renames (where post_no was updated but task_id kept the old prefix)
+      final postNos = tasks
+          .map((t) => (t['post_no'] ?? '').toString().trim())
+          .where((p) => p.isNotEmpty)
+          .toSet();
+      for (final postNo in postNos) {
+        final cleanupUri = Uri.parse(
+          '$supabaseUrl/rest/v1/tasks?post_no=eq.${Uri.encodeComponent(postNo)}&task_id=not.like.${Uri.encodeComponent('$postNo-*')}',
+        );
+        await http.delete(
+          cleanupUri,
+          headers: {
+            'apikey': supabaseAnonKey,
+            'Authorization': 'Bearer $supabaseAnonKey',
+          },
+        );
+      }
+
       final response = await http.post(
         uri,
         headers: {
