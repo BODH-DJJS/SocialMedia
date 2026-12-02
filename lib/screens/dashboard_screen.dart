@@ -241,8 +241,15 @@ class _DashboardScreenState extends State<DashboardScreen>
               child: const Icon(Icons.dashboard_rounded, size: 20),
             ),
             const SizedBox(width: 10),
-            Text(isAdmin ? 'BODH Admin' : 'My Queue'),
-            const SizedBox(width: 16),
+            Flexible(
+              child: Text(
+                MediaQuery.of(context).size.width < 600
+                    ? (isAdmin ? 'BODH' : 'Queue')
+                    : (isAdmin ? 'BODH Admin' : 'My Queue'),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            SizedBox(width: MediaQuery.of(context).size.width < 600 ? 8 : 16),
             // Pipeline Switcher Pill
             Container(
               decoration: BoxDecoration(
@@ -256,16 +263,19 @@ class _DashboardScreenState extends State<DashboardScreen>
                     onTap: () => _switchPipeline(0),
                     borderRadius: const BorderRadius.horizontal(left: Radius.circular(20)),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: MediaQuery.of(context).size.width < 600 ? 8 : 14,
+                        vertical: 6,
+                      ),
                       decoration: BoxDecoration(
                         color: _activePipelineIndex == 0 ? Colors.white : Colors.transparent,
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
-                        'Social Media',
+                        MediaQuery.of(context).size.width < 600 ? 'Social' : 'Social Media',
                         style: TextStyle(
                           color: _activePipelineIndex == 0 ? const Color(0xFF1E88E5) : Colors.white.withOpacity(0.85),
-                          fontSize: 13,
+                          fontSize: MediaQuery.of(context).size.width < 600 ? 11 : 13,
                           fontWeight: _activePipelineIndex == 0 ? FontWeight.bold : FontWeight.normal,
                         ),
                       ),
@@ -275,16 +285,19 @@ class _DashboardScreenState extends State<DashboardScreen>
                     onTap: () => _switchPipeline(1),
                     borderRadius: const BorderRadius.horizontal(right: Radius.circular(20)),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: MediaQuery.of(context).size.width < 600 ? 8 : 14,
+                        vertical: 6,
+                      ),
                       decoration: BoxDecoration(
                         color: _activePipelineIndex == 1 ? Colors.white : Colors.transparent,
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
-                        'Development',
+                        MediaQuery.of(context).size.width < 600 ? 'Dev' : 'Development',
                         style: TextStyle(
                           color: _activePipelineIndex == 1 ? const Color(0xFF1E88E5) : Colors.white.withOpacity(0.85),
-                          fontSize: 13,
+                          fontSize: MediaQuery.of(context).size.width < 600 ? 11 : 13,
                           fontWeight: _activePipelineIndex == 1 ? FontWeight.bold : FontWeight.normal,
                         ),
                       ),
@@ -577,47 +590,94 @@ class _DashboardScreenState extends State<DashboardScreen>
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              child: Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF2E7D32),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: const Icon(Icons.assignment_outlined, color: Colors.white, size: 24),
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+              child: MediaQuery.of(context).size.width < 600
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        const Text(
-                          'Daily WhatsApp Pending Tasks Summary',
-                          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: Color(0xFF1B5E20)),
+                        Row(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFF2E7D32),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: const Icon(Icons.assignment_outlined, color: Colors.white, size: 22),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const Text(
+                                    'Daily WhatsApp Pending Tasks Summary',
+                                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: Color(0xFF1B5E20)),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    'View section-wise pending tasks & copy report.',
+                                    style: TextStyle(fontSize: 12, color: Colors.green.shade900),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
                         ),
-                        const SizedBox(height: 2),
-                        Text(
-                          'View section-wise pending tasks by user & copy instant formatted report for WhatsApp groups.',
-                          style: TextStyle(fontSize: 12, color: Colors.green.shade900),
+                        const SizedBox(height: 10),
+                        ElevatedButton.icon(
+                          onPressed: () => _showPendingTasksSummaryDialog(context, provider),
+                          icon: const Icon(Icons.content_copy_rounded, size: 16),
+                          label: const Text('Open & Copy'),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFF2E7D32),
+                            foregroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                          ),
+                        ),
+                      ],
+                    )
+                  : Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF2E7D32),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: const Icon(Icons.assignment_outlined, color: Colors.white, size: 24),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'Daily WhatsApp Pending Tasks Summary',
+                                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: Color(0xFF1B5E20)),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                'View section-wise pending tasks by user & copy instant formatted report for WhatsApp groups.',
+                                style: TextStyle(fontSize: 12, color: Colors.green.shade900),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        ElevatedButton.icon(
+                          onPressed: () => _showPendingTasksSummaryDialog(context, provider),
+                          icon: const Icon(Icons.content_copy_rounded, size: 16),
+                          label: const Text('Open & Copy'),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFF2E7D32),
+                            foregroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                          ),
                         ),
                       ],
                     ),
-                  ),
-                  const SizedBox(width: 10),
-                  ElevatedButton.icon(
-                    onPressed: () => _showPendingTasksSummaryDialog(context, provider),
-                    icon: const Icon(Icons.content_copy_rounded, size: 16),
-                    label: const Text('Open & Copy'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF2E7D32),
-                      foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                    ),
-                  ),
-                ],
-              ),
             ),
           ),
           const SizedBox(height: 20),
