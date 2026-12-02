@@ -4,6 +4,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart' show kIsWeb, debugPrint;
 import 'package:http/http.dart' as http;
 import 'api_service.dart';
+import 'fcm_web_stub.dart' if (dart.library.html) 'fcm_web_impl.dart';
 
 class FcmService {
   static const String _vapidKey =
@@ -24,12 +25,13 @@ class FcmService {
 
   static Future<void> initialize() async {
     if (_initialized) return;
+    if (kIsWeb) {
+      // On Web, Firebase JS SDK is initialized directly in web/index.html
+      _initialized = true;
+      return;
+    }
     try {
-      if (kIsWeb) {
-        await Firebase.initializeApp(options: _webOptions);
-      } else {
-        await Firebase.initializeApp();
-      }
+      await Firebase.initializeApp();
       _initialized = true;
     } catch (e) {
       lastError = 'Init error: $e';
@@ -49,6 +51,16 @@ class FcmService {
     if (!_initialized) return null;
 
     try {
+      if (kIsWeb) {
+        final token = await getWebFcmToken(_vapidKey);
+        if (token != null && token.isNotEmpty) {
+          lastToken = token;
+          lastError = null;
+          await _saveTokenToBackend(cleanEmail, token);
+        }
+        return token;
+      }
+
       final messaging = FirebaseMessaging.instance;
       final settings = await messaging.requestPermission(
         alert: true,
