@@ -1,6 +1,4 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import '../services/api_service.dart';
 import '../services/fcm_service.dart';
 
@@ -52,15 +50,7 @@ class _ChatAndNoticesDialogState extends State<ChatAndNoticesDialog>
   }
 
   Future<Map<String, dynamic>> _postAction(Map<String, dynamic> payload) async {
-    final resp = await http.post(
-      Uri.parse(ApiService.scriptUrl),
-      headers: {
-        'Content-Type': 'text/plain;charset=utf-8',
-        'Accept': 'application/json',
-      },
-      body: json.encode(payload),
-    );
-    return json.decode(resp.body) as Map<String, dynamic>;
+    return await ApiService().postData(payload);
   }
 
   Future<void> _loadMessages(String peerEmail) async {
