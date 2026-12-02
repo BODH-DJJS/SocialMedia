@@ -5288,7 +5288,12 @@ function sendFcmPushToToken_(token, title, body, data) {
     payload: JSON.stringify(messagePayload),
     muteHttpExceptions: true
   });
-  return resp.getResponseCode() === 200;
+  var code = resp.getResponseCode();
+  try {
+    var logSheet = getOrCreateSheet_('PushLogs', ['Timestamp', 'Title', 'Status', 'Response']);
+    logSheet.appendRow([new Date().toISOString(), title || '', code, resp.getContentText().substring(0, 300)]);
+  } catch (e) {}
+  return code === 200;
 }
 
 function handleSendFcmPush(payload) {

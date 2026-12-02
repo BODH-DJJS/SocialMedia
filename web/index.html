@@ -58,7 +58,21 @@
           const title = payload.notification?.title || payload.data?.title || 'BODH Social Media';
           const body = payload.notification?.body || payload.data?.body || '';
           if (Notification.permission === 'granted') {
-            new Notification(title, { body: body, icon: '/SocialMedia/icons/Icon-192.png' });
+            new Notification(title, { body: body, icon: '/SocialMedia/icons/Icon-192.png', silent: true });
+            try {
+              const ctx = new (window.AudioContext || window.webkitAudioContext)();
+              const o = ctx.createOscillator();
+              const g = ctx.createGain();
+              o.type = 'sine';
+              o.frequency.setValueAtTime(880, ctx.currentTime);
+              o.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.12);
+              g.gain.setValueAtTime(0.2, ctx.currentTime);
+              g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+              o.connect(g);
+              g.connect(ctx.destination);
+              o.start();
+              o.stop(ctx.currentTime + 0.4);
+            } catch (_) {}
           }
         });
       }
