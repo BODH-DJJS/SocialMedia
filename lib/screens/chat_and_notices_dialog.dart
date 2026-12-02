@@ -252,6 +252,135 @@ class _ChatAndNoticesDialogState extends State<ChatAndNoticesDialog>
     );
   }
 
+  Widget _buildUserList(List<Map<String, dynamic>> peerUsers) {
+    return ListView.builder(
+      itemCount: peerUsers.length,
+      itemBuilder: (_, i) {
+        final u = peerUsers[i];
+        final email = (u['email'] ?? '').toString();
+        final name = (u['name'] ?? email).toString();
+        final selected = email == _selectedPeerEmail;
+        return ListTile(
+          selected: selected,
+          selectedTileColor: Colors.indigo.shade50,
+          leading: CircleAvatar(
+            radius: 16,
+            child: Text(
+              name.isNotEmpty ? name[0].toUpperCase() : '?',
+              style: const TextStyle(fontSize: 13),
+            ),
+          ),
+          title: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
+          subtitle: Text(email,
+              style: const TextStyle(fontSize: 11),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis),
+          onTap: () {
+            setState(() {
+              _selectedPeerEmail = email;
+              _selectedPeerName = name;
+            });
+            _loadMessages(email);
+          },
+        );
+      },
+    );
+  }
+
+  Widget _buildChatPane({required bool isMobile}) {
+    return Column(
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+          color: Colors.grey.shade100,
+          child: Row(
+            children: [
+              if (isMobile)
+                IconButton(
+                  icon: const Icon(Icons.arrow_back, size: 20),
+                  onPressed: () => setState(() => _selectedPeerEmail = null),
+                ),
+              Expanded(
+                child: Text(
+                  _selectedPeerName ?? _selectedPeerEmail ?? '',
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              IconButton(
+                icon: const Icon(Icons.refresh, size: 18),
+                onPressed: () {
+                  if (_selectedPeerEmail != null) {
+                    _loadMessages(_selectedPeerEmail!);
+                  }
+                },
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: _loadingMessages
+              ? const Center(child: CircularProgressIndicator())
+              : _messages.isEmpty
+                  ? const Center(child: Text('No messages yet. Say hi!'))
+                  : ListView.builder(
+                      padding: const EdgeInsets.all(10),
+                      itemCount: _messages.length,
+                      itemBuilder: (_, i) {
+                        final m = _messages[i];
+                        final isMe = (m['senderEmail'] ?? '')
+                                .toString()
+                                .toLowerCase() ==
+                            widget.currentUserEmail.trim().toLowerCase();
+                        return Align(
+                          alignment:
+                              isMe ? Alignment.centerRight : Alignment.centerLeft,
+                          child: Container(
+                            constraints: BoxConstraints(
+                              maxWidth: MediaQuery.of(context).size.width * 0.72,
+                            ),
+                            margin: const EdgeInsets.symmetric(vertical: 4),
+                            padding: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(
+                              color: isMe
+                                  ? Colors.indigo.shade100
+                                  : Colors.grey.shade200,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Text(m['message']?.toString() ?? ''),
+                          ),
+                        );
+                      },
+                    ),
+        ),
+        Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  controller: _msgController,
+                  decoration: const InputDecoration(
+                    hintText: 'Type a message...',
+                    border: OutlineInputBorder(),
+                    isDense: true,
+                  ),
+                  onSubmitted: (_) => _sendMessage(),
+                ),
+              ),
+              const SizedBox(width: 8),
+              IconButton(
+                icon: const Icon(Icons.send, color: Colors.indigo),
+                onPressed: _sendMessage,
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final peerUsers = widget.users
@@ -260,10 +389,16 @@ class _ChatAndNoticesDialogState extends State<ChatAndNoticesDialog>
             widget.currentUserEmail.trim().toLowerCase())
         .toList();
 
+    final screenSize = MediaQuery.of(context).size;
+    final isMobile = screenSize.width < 600;
+
     return Dialog(
+      insetPadding: isMobile
+          ? const EdgeInsets.all(8)
+          : const EdgeInsets.symmetric(horizontal: 40, vertical: 24),
       child: SizedBox(
-        width: 720,
-        height: 540,
+        width: isMobile ? screenSize.width - 16 : 720,
+        height: isMobile ? screenSize.height * 0.85 : 540,
         child: Column(
           children: [
             Container(
@@ -323,137 +458,22 @@ class _ChatAndNoticesDialogState extends State<ChatAndNoticesDialog>
                 controller: _tabController,
                 children: [
                   // TAB 1: 1-to-1 Chat
-                  Row(
-                    children: [
-                      SizedBox(
-                        width: 220,
-                        child: ListView.builder(
-                          itemCount: peerUsers.length,
-                          itemBuilder: (_, i) {
-                            final u = peerUsers[i];
-                            final email = (u['email'] ?? '').toString();
-                            final name = (u['name'] ?? email).toString();
-                            final selected = email == _selectedPeerEmail;
-                            return ListTile(
-                              selected: selected,
-                              selectedTileColor: Colors.indigo.shade50,
-                              title: Text(name,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis),
-                              subtitle: Text(email,
-                                  style: const TextStyle(fontSize: 11),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis),
-                              onTap: () {
-                                setState(() {
-                                  _selectedPeerEmail = email;
-                                  _selectedPeerName = name;
-                                });
-                                _loadMessages(email);
-                              },
-                            );
-                          },
+                  isMobile
+                      ? (_selectedPeerEmail == null
+                          ? _buildUserList(peerUsers)
+                          : _buildChatPane(isMobile: true))
+                      : Row(
+                          children: [
+                            SizedBox(width: 220, child: _buildUserList(peerUsers)),
+                            const VerticalDivider(width: 1),
+                            Expanded(
+                              child: _selectedPeerEmail == null
+                                  ? const Center(
+                                      child: Text('Select a user to start chatting'))
+                                  : _buildChatPane(isMobile: false),
+                            ),
+                          ],
                         ),
-                      ),
-                      const VerticalDivider(width: 1),
-                      Expanded(
-                        child: _selectedPeerEmail == null
-                            ? const Center(
-                                child: Text('Select a user to start chatting'))
-                            : Column(
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.all(10),
-                                    color: Colors.grey.shade100,
-                                    child: Row(
-                                      children: [
-                                        Expanded(
-                                          child: Text(
-                                            _selectedPeerName ??
-                                                _selectedPeerEmail!,
-                                            style: const TextStyle(
-                                                fontWeight: FontWeight.bold),
-                                          ),
-                                        ),
-                                        IconButton(
-                                          icon: const Icon(Icons.refresh,
-                                              size: 18),
-                                          onPressed: () => _loadMessages(
-                                              _selectedPeerEmail!),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  Expanded(
-                                    child: _loadingMessages
-                                        ? const Center(
-                                            child: CircularProgressIndicator())
-                                        : ListView.builder(
-                                            padding: const EdgeInsets.all(10),
-                                            itemCount: _messages.length,
-                                            itemBuilder: (_, i) {
-                                              final m = _messages[i];
-                                              final isMe = (m['senderEmail'] ??
-                                                          '')
-                                                      .toString()
-                                                      .toLowerCase() ==
-                                                  widget.currentUserEmail
-                                                      .trim()
-                                                      .toLowerCase();
-                                              return Align(
-                                                alignment: isMe
-                                                    ? Alignment.centerRight
-                                                    : Alignment.centerLeft,
-                                                child: Container(
-                                                  margin: const EdgeInsets
-                                                      .symmetric(vertical: 4),
-                                                  padding: const EdgeInsets.all(
-                                                      10),
-                                                  decoration: BoxDecoration(
-                                                    color: isMe
-                                                        ? Colors.indigo.shade100
-                                                        : Colors.grey.shade200,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            8),
-                                                  ),
-                                                  child: Text(
-                                                      m['message']?.toString() ??
-                                                          ''),
-                                                ),
-                                              );
-                                            },
-                                          ),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Row(
-                                      children: [
-                                        Expanded(
-                                          child: TextField(
-                                            controller: _msgController,
-                                            decoration: const InputDecoration(
-                                              hintText: 'Type a message...',
-                                              border: OutlineInputBorder(),
-                                              isDense: true,
-                                            ),
-                                            onSubmitted: (_) => _sendMessage(),
-                                          ),
-                                        ),
-                                        const SizedBox(width: 8),
-                                        IconButton(
-                                          icon: const Icon(Icons.send,
-                                              color: Colors.indigo),
-                                          onPressed: _sendMessage,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                      ),
-                    ],
-                  ),
                   // TAB 2: Notices / Broadcasts
                   Column(
                     children: [
