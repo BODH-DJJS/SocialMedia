@@ -52,6 +52,16 @@
       }
       const reg = await navigator.serviceWorker.register('firebase-messaging-sw.js');
       const messaging = firebase.messaging();
+      if (!window._bodhOnMessageAttached) {
+        window._bodhOnMessageAttached = true;
+        messaging.onMessage((payload) => {
+          const title = payload.notification?.title || payload.data?.title || 'BODH Social Media';
+          const body = payload.notification?.body || payload.data?.body || '';
+          if (Notification.permission === 'granted') {
+            new Notification(title, { body: body, icon: '/SocialMedia/icons/Icon-192.png' });
+          }
+        });
+      }
       return await messaging.getToken({
         vapidKey: vapidKey,
         serviceWorkerRegistration: reg
