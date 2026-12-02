@@ -58,7 +58,7 @@
           const title = payload.notification?.title || payload.data?.title || 'BODH Social Media';
           const body = payload.notification?.body || payload.data?.body || '';
           if (Notification.permission === 'granted') {
-            new Notification(title, { body: body, icon: '/SocialMedia/icons/Icon-192.png', silent: true });
+            new Notification(title, { body: body, icon: '/SocialMedia/icons/Icon-192.png' });
             try {
               const ctx = new (window.AudioContext || window.webkitAudioContext)();
               const o = ctx.createOscillator();
