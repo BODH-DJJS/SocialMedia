@@ -33,12 +33,30 @@
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
   <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('firebase-messaging-sw.js');
+    firebase.initializeApp({
+      apiKey: "AIzaSyAqeAF5IhFIpVbUR2gsJ_Pao2mIH9wIn1U",
+      authDomain: "bodh-social-media.firebaseapp.com",
+      projectId: "bodh-social-media",
+      storageBucket: "bodh-social-media.firebasestorage.app",
+      messagingSenderId: "1078219993065",
+      appId: "1:1078219993065:web:5bad710b73e75457b52578"
+    });
+
+    window.bodhGetFcmToken = async function(vapidKey) {
+      const permission = await Notification.requestPermission();
+      if (permission !== 'granted') {
+        throw new Error('Notification permission: ' + permission);
+      }
+      const reg = await navigator.serviceWorker.register('firebase-messaging-sw.js');
+      const messaging = firebase.messaging();
+      return await messaging.getToken({
+        vapidKey: vapidKey,
+        serviceWorkerRegistration: reg
       });
-    }
+    };
   </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
