@@ -10,9 +10,11 @@ import 'screens/event_detail_screen.dart';
 import 'screens/admin_assign_screen.dart';
 import 'screens/dev_pipeline_screen.dart';
 import 'models/event.dart';
+import 'services/fcm_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await FcmService.initialize();
   
   final authProvider = AuthProvider();
   await authProvider.init();
