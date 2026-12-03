@@ -4407,6 +4407,27 @@ class _DashboardScreenState extends State<DashboardScreen>
     );
   }
 
+  DateTime _parsePostDate(String raw) {
+    final s = raw.trim();
+    if (s.isEmpty) return DateTime(1900);
+    final iso = DateTime.tryParse(s);
+    if (iso != null) return iso;
+    final parts = s.split(RegExp(r'[-\/\s]'));
+    if (parts.length == 3) {
+      final day = int.tryParse(parts[0]);
+      final year = int.tryParse(parts[2]);
+      const months = {
+        'jan': 1, 'feb': 2, 'mar': 3, 'apr': 4, 'may': 5, 'jun': 6,
+        'jul': 7, 'aug': 8, 'sep': 9, 'oct': 10, 'nov': 11, 'dec': 12,
+      };
+      final month = months[parts[1].toLowerCase()] ?? int.tryParse(parts[1]);
+      if (day != null && month != null && year != null) {
+        return DateTime(year, month, day);
+      }
+    }
+    return DateTime(1900);
+  }
+
   Widget _buildPostsTable(List<Map<String, dynamic>> posts, EventProvider provider, {Map<String, List<Event>>? tasksByPostNo}) {
     if (_sortColumnIndex != null) {
       posts.sort((a, b) {
@@ -4430,6 +4451,12 @@ class _DashboardScreenState extends State<DashboardScreen>
         valA = valA?.toString() ?? '';
         valB = valB?.toString() ?? '';
         
+        if (_sortColumnIndex == 5) {
+          final dateA = _parsePostDate(valA);
+          final dateB = _parsePostDate(valB);
+          return _sortAscending ? dateA.compareTo(dateB) : dateB.compareTo(dateA);
+        }
+
         if (_sortColumnIndex == 6) {
           final intA = int.tryParse(valA) ?? 0;
           final intB = int.tryParse(valB) ?? 0;
