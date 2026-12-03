@@ -4564,6 +4564,7 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
     for (final r in smRoles) {
       smAssignees[r['role']!] = {'name': '', 'email': ''};
     }
+    String mediaMode = 'Both';
 
     showDialog(
       context: context,
@@ -4714,9 +4715,30 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
                       ),
 
                       const Divider(height: 28),
+                      Row(
+                        children: [
+                          const Text('Media Type: ', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
+                          const SizedBox(width: 8),
+                          for (final mode in ['Photo', 'Video', 'Both']) ...[
+                            ChoiceChip(
+                              label: Text(mode, style: const TextStyle(fontSize: 12)),
+                              selected: mediaMode == mode,
+                              onSelected: (sel) {
+                                if (sel) setDialogState(() => mediaMode = mode);
+                              },
+                            ),
+                            const SizedBox(width: 6),
+                          ],
+                        ],
+                      ),
+                      const SizedBox(height: 12),
                       const Text('2. Role Assignments (Content, Thumbnail, Media, Publish)', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
                       const SizedBox(height: 10),
-                      ...smRoles.map((r) {
+                      ...smRoles.where((r) {
+                        if (mediaMode == 'Photo' && r['role'] == 'Video Editor') return false;
+                        if (mediaMode == 'Video' && r['role'] == 'Photo Editor') return false;
+                        return true;
+                      }).map((r) {
                         final roleName = r['role']!;
                         final stageName = r['stage']!;
                         final groupName = r['group']!;
@@ -4826,8 +4848,10 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
                       'Thumbnail Selection': smAssignees['Thumbnail Designer'] ?? {'name': '', 'email': ''},
                       'Thumbnail Processing': smAssignees['Thumbnail Designer'] ?? {'name': '', 'email': ''},
                       'Thumbnail Cross checking': smAssignees['Thumbnail Designer'] ?? {'name': '', 'email': ''},
-                      'Photo Editing': smAssignees['Photo Editor'] ?? {'name': '', 'email': ''},
-                      'Video Editing': smAssignees['Video Editor'] ?? {'name': '', 'email': ''},
+                      if (mediaMode != 'Video')
+                        'Photo Editing': smAssignees['Photo Editor'] ?? {'name': '', 'email': ''},
+                      if (mediaMode != 'Photo')
+                        'Video Editing': smAssignees['Video Editor'] ?? {'name': '', 'email': ''},
                       'Media Cross Check': smAssignees['Media CrossChecker'] ?? {'name': '', 'email': ''},
                       'Media Final Cross check': smAssignees['Media CrossChecker'] ?? {'name': '', 'email': ''},
                       'Ready to Post': smAssignees['Uploader'] ?? {'name': '', 'email': ''},
