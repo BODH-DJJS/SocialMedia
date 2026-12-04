@@ -4545,10 +4545,11 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
 
     // 10 Roles matching existing Social Media posts
     final smRoles = [
+      {'role': 'Campaign Ideator', 'stage': 'Ideation / Planning', 'group': 'Planning'},
       {'role': 'Writer', 'stage': 'Writing', 'group': 'Content'},
       {'role': 'Editor', 'stage': 'Editing', 'group': 'Content'},
       {'role': 'Proofreader', 'stage': 'Proofreading', 'group': 'Content'},
-      {'role': 'CrossChecker', 'stage': 'Text Crosscheck', 'group': 'Content'},
+      {'role': 'Text Crosschecker', 'stage': 'Text Crosscheck', 'group': 'Content'},
       {'role': 'Thumbnail Designer', 'stage': 'Thumbnail (Select/Process/Check)', 'group': 'Thumbnail'},
       {'role': 'Photo Editor', 'stage': 'Photo Editing', 'group': 'Media'},
       {'role': 'Video Editor', 'stage': 'Video Editing', 'group': 'Media'},
@@ -4839,25 +4840,32 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
                     final devProv = context.read<DevPipelineProvider>();
                     Navigator.pop(ctx);
 
-                    // Build full stage assignment map
-                    final assigneesPayload = <String, Map<String, String>>{
-                      'Writing': smAssignees['Writer'] ?? {'name': '', 'email': ''},
-                      'Editing': smAssignees['Editor'] ?? {'name': '', 'email': ''},
-                      'Proofreading': smAssignees['Proofreader'] ?? {'name': '', 'email': ''},
-                      'Text Crosscheck': smAssignees['CrossChecker'] ?? {'name': '', 'email': ''},
-                      'Thumbnail Selection': smAssignees['Thumbnail Designer'] ?? {'name': '', 'email': ''},
-                      'Thumbnail Processing': smAssignees['Thumbnail Designer'] ?? {'name': '', 'email': ''},
-                      'Thumbnail Cross checking': smAssignees['Thumbnail Designer'] ?? {'name': '', 'email': ''},
-                      if (mediaMode != 'Video')
-                        'Photo Editing': smAssignees['Photo Editor'] ?? {'name': '', 'email': ''},
-                      if (mediaMode != 'Photo')
-                        'Video Editing': smAssignees['Video Editor'] ?? {'name': '', 'email': ''},
-                      'Media Cross Check': smAssignees['Media CrossChecker'] ?? {'name': '', 'email': ''},
-                      'Media Final Cross check': smAssignees['Media CrossChecker'] ?? {'name': '', 'email': ''},
-                      'Ready to Post': smAssignees['Uploader'] ?? {'name': '', 'email': ''},
-                      'Photos Clean': smAssignees['Photo Selector'] ?? {'name': '', 'email': ''},
-                      ...smAssignees,
-                    };
+                    // Build stage assignment map (only include stages that were actually assigned)
+                    final assigneesPayload = <String, Map<String, String>>{};
+                    void addIfAssigned(String stage, Map<String, String>? assignee) {
+                      if (assignee != null && (assignee['email'] ?? '').trim().isNotEmpty) {
+                        assigneesPayload[stage] = assignee;
+                      }
+                    }
+
+                    addIfAssigned('Ideation', smAssignees['Campaign Ideator']);
+                    addIfAssigned('Writing', smAssignees['Writer']);
+                    addIfAssigned('Editing', smAssignees['Editor']);
+                    addIfAssigned('Proofreading', smAssignees['Proofreader']);
+                    addIfAssigned('Text Crosscheck', smAssignees['Text Crosschecker']);
+                    addIfAssigned('Thumbnail Selection', smAssignees['Thumbnail Designer']);
+                    addIfAssigned('Thumbnail Processing', smAssignees['Thumbnail Designer']);
+                    addIfAssigned('Thumbnail Cross checking', smAssignees['Thumbnail Designer']);
+                    if (mediaMode != 'Video') {
+                      addIfAssigned('Photo Editing', smAssignees['Photo Editor']);
+                    }
+                    if (mediaMode != 'Photo') {
+                      addIfAssigned('Video Editing', smAssignees['Video Editor']);
+                    }
+                    addIfAssigned('Media Cross Check', smAssignees['Media CrossChecker']);
+                    addIfAssigned('Media Final Cross check', smAssignees['Media CrossChecker']);
+                    addIfAssigned('Ready to Post', smAssignees['Uploader']);
+                    addIfAssigned('Photos Clean', smAssignees['Photo Selector']);
 
                     final res = await devProv.createProject(
                           stream: 'SM Development',
@@ -4911,7 +4919,7 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
       {'role': 'Writer', 'stage': 'Writing', 'group': 'Content'},
       {'role': 'Editor', 'stage': 'Editing', 'group': 'Content'},
       {'role': 'Proofreader', 'stage': 'Proofreading', 'group': 'Content'},
-      {'role': 'CrossChecker', 'stage': 'Text Crosscheck', 'group': 'Content'},
+      {'role': 'Text Crosschecker', 'stage': 'Text Crosscheck', 'group': 'Content'},
       {'role': 'Raw Photos Selector', 'stage': 'Raw Photos', 'group': 'Media'},
       {'role': 'Photo Editor', 'stage': 'Selected Photos', 'group': 'Media'},
       {'role': 'Thumbnail Designer', 'stage': 'Thumbnail Selection', 'group': 'Thumbnail'},
@@ -5230,7 +5238,7 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
       {'role': 'Writer', 'stage': 'Writing', 'group': 'Content'},
       {'role': 'Editor', 'stage': 'Editing', 'group': 'Content'},
       {'role': 'Proofreader', 'stage': 'Proofreading', 'group': 'Content'},
-      {'role': 'CrossChecker', 'stage': 'Text Crosscheck', 'group': 'Content'},
+      {'role': 'Text Crosschecker', 'stage': 'Text Crosscheck', 'group': 'Content'},
       {'role': 'Thumbnail Designer', 'stage': 'Thumbnail Selection', 'group': 'Thumbnail'},
     ];
 
