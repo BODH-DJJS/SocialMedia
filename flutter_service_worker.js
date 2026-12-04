@@ -110,7 +110,7 @@ const RESOURCES = {".git/COMMIT_EDITMSG": "2866984f309e98828c0d22f63086eb46",
 "icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
 "index.html": "a3af883e140d2e43559d0bc6a649d549",
 "/": "a3af883e140d2e43559d0bc6a649d549",
-"main.dart.js": "3800745b26781fac4ddc8b83fead7d2d",
+"main.dart.js": "aa4a8a12dbd1f3c0805ea99c7eff2a3c",
 "manifest.json": "eb14c441aeff0fada13dcb3cad7cbebd",
 "version.json": "c29b549c6a402659805c0cd6a7a01201"};
 // The application shell files that are downloaded before a service worker can
