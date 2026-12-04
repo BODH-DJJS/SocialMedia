@@ -4566,6 +4566,7 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
       smAssignees[r['role']!] = {'name': '', 'email': ''};
     }
     String mediaMode = 'Both';
+    bool isSubmitting = false;
 
     showDialog(
       context: context,
@@ -4817,7 +4818,7 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
               ),
               actions: [
                 TextButton(
-                  onPressed: () => Navigator.pop(ctx),
+                  onPressed: isSubmitting ? null : () => Navigator.pop(ctx),
                   child: const Text('Cancel'),
                 ),
                 ElevatedButton.icon(
@@ -4827,9 +4828,20 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                     padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
                   ),
-                  icon: const Icon(Icons.check, size: 18),
-                  label: const Text('Create Post & Setup Flow', style: TextStyle(fontWeight: FontWeight.bold)),
-                  onPressed: () async {
+                  icon: isSubmitting
+                      ? const SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                        )
+                      : const Icon(Icons.check, size: 18),
+                  label: Text(
+                    isSubmitting ? 'Creating & Syncing...' : 'Create Post & Setup Flow',
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  onPressed: isSubmitting
+                      ? null
+                      : () async {
                     if (postNameCtrl.text.trim().isEmpty) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(content: Text('Please enter Post Name'), backgroundColor: Colors.red),
@@ -4838,7 +4850,7 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
                     }
                     final scaffold = ScaffoldMessenger.of(context);
                     final devProv = context.read<DevPipelineProvider>();
-                    Navigator.pop(ctx);
+                    setDialogState(() => isSubmitting = true);
 
                     // Build stage assignment map (only include stages that were actually assigned)
                     final assigneesPayload = <String, Map<String, String>>{};
@@ -4881,6 +4893,7 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
                           iecFinalCheck: false,
                           assignees: assigneesPayload,
                         );
+                    if (ctx.mounted) Navigator.pop(ctx);
 
                     if (mounted) {
                       if (res['success'] == true) {
