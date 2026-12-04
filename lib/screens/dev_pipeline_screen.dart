@@ -77,7 +77,8 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
   ];
 
   String _searchQuery = '';
-  String _statusFilter = 'All'; // All, Ready, Waiting, Done
+  String _statusFilter = 'All';
+  String _smTrackFilter = 'All'; // All, Ready, Waiting, Done
   String _campaignFilter = 'All'; // Campaign dropdown filter
   String _smPostFilter = 'All'; // SM Post dropdown filter
   String _webIdeaFilter = 'All'; // Website Reporting dropdown filter
@@ -1530,6 +1531,27 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
           ),
         ),
 
+        // Track Filter (All / Text / Media / Thumbnail)
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          child: Row(
+            children: [
+              const Text('View: ', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: Colors.black54)),
+              const SizedBox(width: 6),
+              for (final track in ['All', 'Text', 'Media', 'Thumbnail']) ...[
+                ChoiceChip(
+                  label: Text(track, style: const TextStyle(fontSize: 12)),
+                  selected: _smTrackFilter == track,
+                  onSelected: (sel) {
+                    if (sel) setState(() => _smTrackFilter = track);
+                  },
+                ),
+                const SizedBox(width: 6),
+              ],
+            ],
+          ),
+        ),
+
         // Horizontal Kanban Board for SM Development (13 steps)
         Expanded(
           child: LayoutBuilder(
@@ -1544,7 +1566,20 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: _smStageConfigs.asMap().entries.map((entry) {
+                        children: _smStageConfigs.asMap().entries.where((entry) {
+                          if (_smTrackFilter == 'All') return true;
+                          final group = (entry.value['group'] as String).toLowerCase();
+                          if (_smTrackFilter == 'Text') {
+                            return group == 'content' || group == 'planning';
+                          }
+                          if (_smTrackFilter == 'Media') {
+                            return group == 'media' || group == 'clean-up' || group == 'publishing';
+                          }
+                          if (_smTrackFilter == 'Thumbnail') {
+                            return group == 'thumbnail';
+                          }
+                          return true;
+                        }).map((entry) {
                           final idx = entry.key;
                           final cfg = entry.value;
                           final stageName = cfg['name'] as String;
