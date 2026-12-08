@@ -926,7 +926,7 @@ class _DashboardScreenState extends State<DashboardScreen>
       final postNos = events.map((e) => '#${e.postNo}').toSet().join(', ');
       buffer.writeln('• *$userName* (${events.length} task${events.length > 1 ? 's' : ''}): $postNos');
     });
-    buffer.writeln('\n🙏 _Please complete your respective tasks at the earliest._');
+    buffer.writeln('\n🙏 _Please complete your respective Sewa at the earliest._');
     return buffer.toString();
   }
 
@@ -950,7 +950,7 @@ class _DashboardScreenState extends State<DashboardScreen>
       buffer.writeln('');
     });
 
-    buffer.writeln('🙏 _Please complete your respective tasks at the earliest._');
+    buffer.writeln('🙏 _Please complete your respective Sewa at the earliest._');
     return buffer.toString();
   }
 
