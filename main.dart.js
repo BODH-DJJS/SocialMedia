@@ -51201,12 +51201,12 @@ afS(a,b){var s=new A.bc(Date.now(),0,!1),r=this.Jq(A.bD(s)),q=new A.dq(""),p=J.d
 q.a=n
 q.a=n+("*"+a+"* (Total: "+A.m(o)+") - "+(""+A.cK(s)+" "+r+" "+A.bA(s))+"\n\n")
 p.aj(b,new A.azh(q))
-p=q.a+="\n\ud83d\ude4f _Please complete your respective tasks at the earliest._\n"
+p=q.a+="\n\ud83d\ude4f _Please complete your respective Sewa at the earliest._\n"
 return p.charCodeAt(0)==0?p:p},
 afR(a,b){var s=new A.bc(Date.now(),0,!1),r=this.Jq(A.bD(s)),q=new A.dq("")
 q.a=""+"Jmjk\ud83d\ude4f\n\n"
 a.aj(0,new A.aze(b,q,""+A.cK(s)+" "+r+" "+A.bA(s)))
-r=q.a+="\ud83d\ude4f _Please complete your respective tasks at the earliest._\n"
+r=q.a+="\ud83d\ude4f _Please complete your respective Sewa at the earliest._\n"
 return r.charCodeAt(0)==0?r:r},
 Kc(a,b){var s=null,r={},q=this.acn(b.a)
 r.a=0
