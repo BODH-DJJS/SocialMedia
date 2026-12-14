@@ -759,7 +759,6 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
     if (s == 'mediacrosscheck') return ['Proofreading', 'Photo Editing', 'Video Editing'];
     if (s == 'mediacrosscheck' || s == 'mediacrosschecking') return ['Photo Editing', 'Video Editing'];
     if (s == 'mediauploading') return ['Media Cross Check', 'Photo Editing', 'Video Editing'];
-    if (s == 'mediafinalcrosscheck' || s == 'mediafinalcrosschecking') return ['Proofreading', 'Media Uploading', 'Media Cross Check', 'Photo Editing', 'Video Editing'];
     if (s == 'photosclean') return ['Ready to Post'];
     if (s == 'editing') return ['Writing'];
     if (s == 'proofreading') return ['Editing', 'Media Cross Check', 'Thumbnail Cross checking'];

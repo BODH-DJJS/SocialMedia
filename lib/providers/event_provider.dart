@@ -63,12 +63,12 @@ class EventProvider with ChangeNotifier {
     const pairs = [
       ['Writing', 'Editing'],
       ['Proofreading', 'Text Crosscheck'],
+      ['Text Crosscheck', 'Ready to Post'],
       ['Thumbnail Selection', 'Thumbnail Processing'],
       ['Thumbnail Processing', 'Thumbnail Cross checking'],
       ['Photo Editing', 'Media Cross Check'],
       ['Video Editing', 'Media Cross Check'],
       ['Media Cross Check', 'Media Uploading'],
-      ['Media Uploading', 'Media Final Cross check'],
     ];
 
     for (final stages in byPost.values) {
@@ -86,15 +86,19 @@ class EventProvider with ChangeNotifier {
           }
         }
       }
-      // Proofreading requires Editing == Done AND (no Media Uploading OR Media Uploading == Done)
+      // Proofreading requires Editing == Done AND (no Media Uploading OR Media Uploading == Done) AND (no Thumbnail Cross checking OR Thumbnail Cross checking == Done)
       final editing = stages['Editing'];
       final mediaUpload = stages['Media Uploading'];
+      final thumbCheck = stages['Thumbnail Cross checking'];
       final proof = stages['Proofreading'];
       final mediaUploadOk = mediaUpload == null ||
           (mediaUpload['status'] ?? '').toString().trim() == 'Done';
+      final thumbOk = thumbCheck == null ||
+          (thumbCheck['status'] ?? '').toString().trim() == 'Done';
       if (editing != null &&
           (editing['status'] ?? '').toString().trim() == 'Done' &&
           mediaUploadOk &&
+          thumbOk &&
           proof != null &&
           (proof['status'] ?? '').toString().trim() == 'Waiting') {
         proof['status'] = 'Ready';
