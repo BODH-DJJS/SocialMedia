@@ -882,6 +882,11 @@ class _DashboardScreenState extends State<DashboardScreen>
     }
 
     sections.removeWhere((key, val) => val.isEmpty);
+    for (final key in sections.keys.toList()) {
+      final sortedEntries = sections[key]!.entries.toList()
+        ..sort((a, b) => b.value.length.compareTo(a.value.length));
+      sections[key] = Map.fromEntries(sortedEntries);
+    }
     return sections;
   }
 
