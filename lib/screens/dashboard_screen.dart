@@ -346,7 +346,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                   controller: _workflowSearchController,
                 style: const TextStyle(color: Colors.white, fontSize: 13),
                 decoration: InputDecoration(
-                  hintText: 'Search Post No or Branch...',
+                  hintText: 'Search Post, Branch or Name...',
                   hintStyle: TextStyle(color: Colors.white.withOpacity(0.6), fontSize: 13),
                   prefixIcon: const Icon(Icons.search, size: 18, color: Colors.white70),
                   filled: true,
@@ -1352,7 +1352,10 @@ class _DashboardScreenState extends State<DashboardScreen>
       if (e.status == 'Done') return false;
       if (_isTaskUnavailable(e, unavail)) return false;
       if (wQuery.isEmpty) return true;
-      return e.postNo.toLowerCase().contains(wQuery) || e.branch.toLowerCase().contains(wQuery);
+      return e.postNo.toLowerCase().contains(wQuery) ||
+          e.branch.toLowerCase().contains(wQuery) ||
+          e.assigneeName.toLowerCase().contains(wQuery) ||
+          e.assignee.toLowerCase().contains(wQuery);
     }).toList();
 
     final contentStages = [
