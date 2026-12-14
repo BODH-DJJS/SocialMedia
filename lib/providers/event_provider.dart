@@ -51,6 +51,43 @@ class EventProvider with ChangeNotifier {
   }
 
   // ── Load events from localStorage and show immediately, then refresh in bg ──
+  void _autoUnlockStuckWaitingTasks(List<Map<String, dynamic>> supaTasks) {
+    final byPost = <String, Map<String, Map<String, dynamic>>>{};
+    for (final t in supaTasks) {
+      final postNo = (t['post_no'] ?? '').toString().trim();
+      final stage = (t['stage'] ?? '').toString().trim();
+      if (postNo.isEmpty || stage.isEmpty) continue;
+      byPost.putIfAbsent(postNo, () => {})[stage] = t;
+    }
+
+    const pairs = [
+      ['Writing', 'Editing'],
+      ['Editing', 'Proofreading'],
+      ['Proofreading', 'Text Crosscheck'],
+      ['Thumbnail Selection', 'Thumbnail Processing'],
+      ['Thumbnail Processing', 'Thumbnail Cross checking'],
+      ['Photo Editing', 'Media Cross Check'],
+      ['Video Editing', 'Media Cross Check'],
+    ];
+
+    for (final stages in byPost.values) {
+      for (final p in pairs) {
+        final prev = stages[p[0]];
+        final next = stages[p[1]];
+        if (prev != null &&
+            (prev['status'] ?? '').toString().trim() == 'Done' &&
+            next != null &&
+            (next['status'] ?? '').toString().trim() == 'Waiting') {
+          next['status'] = 'Ready';
+          final taskId = (next['task_id'] ?? '').toString().trim();
+          if (taskId.isNotEmpty) {
+            _apiService.updateTaskInSupabase(taskId, {'status': 'Ready'});
+          }
+        }
+      }
+    }
+  }
+
   Future<void> fetchEvents(String role, String username, {bool silent = false, bool force = false}) async {
     final isAdmin = role.toLowerCase() == 'admin';
     final cleanUsername = username.trim().toLowerCase();
@@ -107,6 +144,10 @@ class EventProvider with ChangeNotifier {
     try {
       final supaPosts = await _apiService.fetchPostsFromSupabase();
       final supaTasks = await _apiService.fetchTasksFromSupabase(role: role, username: username);
+
+      if (isAdmin && supaTasks.isNotEmpty) {
+        _autoUnlockStuckWaitingTasks(supaTasks);
+      }
 
       if (supaTasks.isNotEmpty || supaPosts.isNotEmpty) {
         // Map tasks and join with posts metadata (supporting both individual PostNo and GroupID)
