@@ -51128,7 +51128,7 @@ l=A.ag(a,a,A.ah(153,B.j.p()>>>16&255,B.j.p()>>>8&255,B.j.p()&255),a,a,a,a,a,a,a,
 k=A.ah(51,B.j.p()>>>16&255,B.j.p()>>>8&255,B.j.p()&255)
 i=A.w(8)
 h=m.a.a.length!==0?A.cb(a,a,a,B.QL,a,a,new A.aBy(b),a,a,a,a):a
-B.c.C(n,A.a([A.a3(a,A.aUM(A.dg(!0,B.a9,!1,a,!0,B.q,a,A.dn(),m,a,a,a,a,a,2,A.du(a,new A.co(4,i,B.l),a,B.dS,a,a,a,a,!0,a,a,a,a,a,a,k,!0,a,a,a,a,a,a,a,a,a,a,a,a,l,"Search Post No or Branch...",a,a,a,a,a,a,a,a,a,!0,a,B.Rt,a,a,a,a,a,a,h,a,a,a,a),B.x,!0,a,!0,a,!1,a,B.ab,a,a,a,a,a,a,a,1,a,a,!1,"\u2022",a,new A.aBz(b),a,a,a,!1,a,a,!1,a,!0,a,B.af,a,a,B.a8,B.a6,a,a,a,a,a,a,B.a6X,!0,B.O,a,B.ak,a,a,a,a)),B.k,a,a,a,a,38,B.fU,a,a,a,220),B.w],c))}if(!q)n.push(new A.aq(B.cs,A.aXB(p.ax.y,A.t(r.c,a,a,a,a,B.a8D,a,a,a),B.l),a))
+B.c.C(n,A.a([A.a3(a,A.aUM(A.dg(!0,B.a9,!1,a,!0,B.q,a,A.dn(),m,a,a,a,a,a,2,A.du(a,new A.co(4,i,B.l),a,B.dS,a,a,a,a,!0,a,a,a,a,a,a,k,!0,a,a,a,a,a,a,a,a,a,a,a,a,l,"Search Post, Branch or Name...",a,a,a,a,a,a,a,a,a,!0,a,B.Rt,a,a,a,a,a,a,h,a,a,a,a),B.x,!0,a,!0,a,!1,a,B.ab,a,a,a,a,a,a,a,1,a,a,!1,"\u2022",a,new A.aBz(b),a,a,a,!1,a,a,!1,a,!0,a,B.af,a,a,B.a8,B.a6,a,a,a,a,a,a,B.a6X,!0,B.O,a,B.ak,a,a,a,a)),B.k,a,a,a,a,38,B.fU,a,a,a,220),B.w],c))}if(!q)n.push(new A.aq(B.cs,A.aXB(p.ax.y,A.t(r.c,a,a,a,a,B.a8D,a,a,a),B.l),a))
 n.push(s.r?B.a2A:A.cb(a,a,a,B.RA,a,a,new A.aBA(s,r),a,a,a,"Refresh"))
 if(q)n.push(A.cb(a,a,a,B.Qw,a,a,new A.aBB(b,a0,s),a,a,a,"Daily WhatsApp Task Summary"))
 n.push(A.cb(a,a,a,B.RC,a,a,new A.aBC(a0,r),a,a,a,"Logout"))
@@ -52228,7 +52228,7 @@ if(a.f==="Done")return!1
 if(this.a.Jf(a,this.b))return!1
 s=this.c
 if(s.length===0)return!0
-return B.b.m(a.b.toLowerCase(),s)||B.b.m(a.as.toLowerCase(),s)},
+return B.b.m(a.b.toLowerCase(),s)||B.b.m(a.as.toLowerCase(),s)||B.b.m(a.e.toLowerCase(),s)||B.b.m(a.d.toLowerCase(),s)},
 $S:2}
 A.axg.prototype={
 $1(a){return a.c==="Writing"},
