@@ -1964,8 +1964,8 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
           Icon(icon, size: 16, color: color ?? Colors.grey.shade500),
           const SizedBox(width: 10),
           Expanded(
-            child: RichText(
-              text: TextSpan(
+            child: Text.rich(
+              TextSpan(
                 style: TextStyle(color: color ?? Colors.black87, fontSize: 13),
                 children: [
                   TextSpan(text: '$label: ', style: const TextStyle(fontWeight: FontWeight.bold)),
