@@ -1449,6 +1449,12 @@ class _DashboardScreenState extends State<DashboardScreen>
         Icons.fact_check,
       ),
       (
+        'Media Uploading',
+        filteredEvents.where((e) => e.stage == 'Media Uploading').toList(),
+        Colors.indigo,
+        Icons.cloud_upload_outlined,
+      ),
+      (
         'Media Final Cross check',
         filteredEvents.where((e) => e.stage == 'Media Final Cross check' || e.stage == 'Media Final Crosscheck').toList(),
         Colors.teal,

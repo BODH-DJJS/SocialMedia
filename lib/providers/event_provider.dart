@@ -62,12 +62,13 @@ class EventProvider with ChangeNotifier {
 
     const pairs = [
       ['Writing', 'Editing'],
-      ['Editing', 'Proofreading'],
       ['Proofreading', 'Text Crosscheck'],
       ['Thumbnail Selection', 'Thumbnail Processing'],
       ['Thumbnail Processing', 'Thumbnail Cross checking'],
       ['Photo Editing', 'Media Cross Check'],
       ['Video Editing', 'Media Cross Check'],
+      ['Media Cross Check', 'Media Uploading'],
+      ['Media Uploading', 'Media Final Cross check'],
     ];
 
     for (final stages in byPost.values) {
@@ -83,6 +84,23 @@ class EventProvider with ChangeNotifier {
           if (taskId.isNotEmpty) {
             _apiService.updateTaskInSupabase(taskId, {'status': 'Ready'});
           }
+        }
+      }
+      // Proofreading requires Editing == Done AND (no Media Uploading OR Media Uploading == Done)
+      final editing = stages['Editing'];
+      final mediaUpload = stages['Media Uploading'];
+      final proof = stages['Proofreading'];
+      final mediaUploadOk = mediaUpload == null ||
+          (mediaUpload['status'] ?? '').toString().trim() == 'Done';
+      if (editing != null &&
+          (editing['status'] ?? '').toString().trim() == 'Done' &&
+          mediaUploadOk &&
+          proof != null &&
+          (proof['status'] ?? '').toString().trim() == 'Waiting') {
+        proof['status'] = 'Ready';
+        final taskId = (proof['task_id'] ?? '').toString().trim();
+        if (taskId.isNotEmpty) {
+          _apiService.updateTaskInSupabase(taskId, {'status': 'Ready'});
         }
       }
     }
