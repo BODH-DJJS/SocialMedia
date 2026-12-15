@@ -1033,8 +1033,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
           ),
         ],
       ),
-      body: SelectionArea(
-        child: SingleChildScrollView(
+      body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -1745,7 +1744,6 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
             ),
           ],
         ),
-      ),
       ),
     );
   }
