@@ -129,4 +129,42 @@ class FcmService {
       debugPrint('⚠️ [FCM Save Token Error]: $e');
     }
   }
+
+  /// Sends a personalized Sewa push notification ("Jmjk <Name> Bhaiya/Didi...").
+  static Future<void> sendTaskPush({
+    required String email,
+    required String name,
+    required String postNo,
+    required String stage,
+  }) async {
+    final cleanEmail = email.trim().toLowerCase();
+    if (cleanEmail.isEmpty) return;
+    final displayName = name.trim().isNotEmpty ? name.trim() : cleanEmail.split('@').first;
+    final firstName = displayName.split(RegExp(r'\s+')).first;
+    final lower = firstName.toLowerCase();
+    const femaleNames = {
+      'anupama', 'sweta', 'shweta', 'priya', 'monika', 'shivani', 'aaradhana',
+      'sneh', 'piyusha', 'neha', 'chanchal', 'dhriti', 'pragati', 'vincy',
+      'pooja', 'anjali', 'kavita', 'sunita', 'meera', 'radha', 'geeta', 'seema',
+    };
+    final isDidi = femaleNames.contains(lower) ||
+        lower.endsWith('a') ||
+        lower.endsWith('i') ||
+        lower.endsWith('ee');
+    final honorific = isDidi ? 'Didi' : 'Bhaiya';
+    final title = 'Jmjk $firstName $honorific 🙏';
+    final body = 'You got one Sewa: $postNo ($stage). Please complete it at the earliest.';
+
+    try {
+      await ApiService().postData({
+        'action': 'sendFcmPush',
+        'email': cleanEmail,
+        'title': title,
+        'body': body,
+        'data': {'type': 'task', 'postNo': postNo, 'stage': stage},
+      });
+    } catch (e) {
+      debugPrint('⚠️ [FCM Task Push Error]: $e');
+    }
+  }
 }
