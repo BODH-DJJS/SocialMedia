@@ -47733,7 +47733,7 @@ if(f.length!==0)r.jD(f,A.F(["status","Ready"],a6,q))}a1=m.h(p,"Text Crosscheck")
 a2=m.h(p,"Ready to Post")
 p=!1
 if(a1!=null){m=J.n(a1,a3)
-if(B.b.D(J.f(m==null?"":m))==="Done")if(a)if(a2!=null){p=J.n(a2,a3)
+if(B.b.D(J.f(m==null?"":m))==="Done")if(a)if(a0)if(a2!=null){p=J.n(a2,a3)
 p=B.b.D(J.f(p==null?"":p))==="Waiting"}}if(p){p=J.bX(a2)
 p.n(a2,a3,a4)
 p=p.h(a2,a5)
@@ -57045,17 +57045,17 @@ aqy(a,b){var s=null
 A.cN(s,s,!0,s,new A.aI1(b),a,s,!0,t.z)},
 adG(a){var s=this,r=null
 A.cN(r,r,!0,r,new A.aHc(s,s.gcb().a5||B.b.az(s.gcb().b.toLowerCase(),"combined")?s.gcb().b:"Post #"+s.gcb().b,a),a,r,!0,t.z)},
-gaor(){var s="Media Cross Check",r=this.gcb(),q=A.cn(r.c.toLowerCase()," ","")
-if(q==="thumbnailcrosschecking"||q==="thumbnailcrosscheck")return A.a(["Thumbnail Processing"],t.s)
-if(q==="thumbnailprocessing")return A.a(["Thumbnail Selection"],t.s)
-if(q==="mediacrosscheck")return A.a(["Proofreading","Photo Editing","Video Editing"],t.s)
-if(q==="mediacrosschecking")return A.a(["Photo Editing","Video Editing"],t.s)
-if(q==="mediauploading")return A.a([s,"Photo Editing","Video Editing"],t.s)
-if(q==="photosclean")return A.a(["Ready to Post"],t.s)
-if(q==="editing")return A.a(["Writing"],t.s)
-if(q==="proofreading")return A.a(["Editing",s,"Thumbnail Cross checking"],t.s)
-if(q==="crosscheck"||q==="textcrosscheck")return A.a(["Proofreading"],t.s)
-if(q==="readytopost")return A.a(["Text Crosscheck","Media Final Cross check","Proofreading"],t.s)
+gaor(){var s="Thumbnail Selection",r="Media Cross Check",q=this.gcb(),p=A.cn(q.c.toLowerCase()," ","")
+if(p==="thumbnailcrosschecking"||p==="thumbnailcrosscheck")return A.a(["Thumbnail Processing"],t.s)
+if(p==="thumbnailprocessing")return A.a([s],t.s)
+if(p==="mediacrosscheck")return A.a(["Proofreading","Photo Editing","Video Editing"],t.s)
+if(p==="mediacrosschecking")return A.a(["Photo Editing","Video Editing"],t.s)
+if(p==="readytopost")return A.a([s,"Text Crosscheck","Proofreading","Media Uploading"],t.s)
+if(p==="mediauploading")return A.a([r,"Photo Editing","Video Editing"],t.s)
+if(p==="photosclean")return A.a(["Ready to Post"],t.s)
+if(p==="editing")return A.a(["Writing"],t.s)
+if(p==="proofreading")return A.a(["Editing",r,"Thumbnail Cross checking"],t.s)
+if(p==="crosscheck"||p==="textcrosscheck")return A.a(["Proofreading"],t.s)
 return A.a([],t.s)},
 wF(){return this.aqC()},
 aqC(){var s=0,r=A.D(t.H),q,p=this,o,n,m,l,k,j,i,h,g,f,e,d
