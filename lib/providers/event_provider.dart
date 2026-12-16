@@ -108,12 +108,13 @@ class EventProvider with ChangeNotifier {
         }
       }
 
-      // Ready to Post requires Text Crosscheck == Done AND (no Media Uploading OR Media Uploading == Done)
+      // Ready to Post requires Text Crosscheck == Done AND (no Media Uploading OR Media Uploading == Done) AND (no Thumbnail Cross checking OR Thumbnail Cross checking == Done)
       final textCheck = stages['Text Crosscheck'];
       final readyToPost = stages['Ready to Post'];
       if (textCheck != null &&
           (textCheck['status'] ?? '').toString().trim() == 'Done' &&
           mediaUploadOk &&
+          thumbOk &&
           readyToPost != null &&
           (readyToPost['status'] ?? '').toString().trim() == 'Waiting') {
         readyToPost['status'] = 'Ready';
