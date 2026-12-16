@@ -83,12 +83,6 @@ class EventProvider with ChangeNotifier {
           final taskId = (next['task_id'] ?? '').toString().trim();
           if (taskId.isNotEmpty) {
             _apiService.updateTaskInSupabase(taskId, {'status': 'Ready'});
-            FcmService.sendTaskPush(
-              email: (next['assignee'] ?? '').toString(),
-              name: (next['assignee_name'] ?? '').toString(),
-              postNo: (next['post_no'] ?? '').toString(),
-              stage: (next['stage'] ?? '').toString(),
-            );
           }
         }
       }
