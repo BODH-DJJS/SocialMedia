@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/event.dart';
 import '../providers/event_provider.dart';
+import '../services/api_service.dart';
 import '../providers/auth_provider.dart';
 import '../widgets/searchable_user_picker.dart';
 
@@ -1855,6 +1856,43 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                       ],
                     ],
                   ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.edit_outlined, size: 18, color: Colors.brown),
+                  tooltip: 'Edit Comment',
+                  onPressed: () async {
+                    final ctrl = TextEditingController(text: e.notes);
+                    final updated = await showDialog<String>(
+                      context: context,
+                      builder: (ctx) => AlertDialog(
+                        title: const Text('Edit Comment'),
+                        content: TextField(
+                          controller: ctrl,
+                          maxLines: 3,
+                          decoration: const InputDecoration(border: OutlineInputBorder()),
+                        ),
+                        actions: [
+                          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+                          ElevatedButton(
+                            onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
+                            child: const Text('Save'),
+                          ),
+                        ],
+                      ),
+                    );
+                    if (updated != null && mounted) {
+                      setState(() => e.notes = updated);
+                      await ApiService().updateTaskInSupabase(e.taskId, {'notes': updated});
+                    }
+                  },
+                ),
+                IconButton(
+                  icon: const Icon(Icons.delete_outline, size: 18, color: Colors.red),
+                  tooltip: 'Delete Comment',
+                  onPressed: () async {
+                    setState(() => e.notes = '');
+                    await ApiService().updateTaskInSupabase(e.taskId, {'notes': ''});
+                  },
                 ),
               ],
             ),
