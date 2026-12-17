@@ -670,6 +670,14 @@ class EventProvider with ChangeNotifier {
       }
     }
     notifyListeners();
+    if (event.status.trim().toLowerCase() == 'ready') {
+      FcmService.sendTaskPush(
+        email: newEmail,
+        name: resolvedName,
+        postNo: event.postNo,
+        stage: event.stage,
+      );
+    }
 
     // 3. Update local cache immediately so internal refresh or re-render has the new assignee
     try {
