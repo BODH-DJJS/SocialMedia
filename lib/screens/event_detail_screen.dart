@@ -755,17 +755,15 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
 
   List<String> get _possiblePreviousStages {
     final s = event.stage.toLowerCase().replaceAll(' ', '');
-    if (s == 'thumbnailcrosschecking' || s == 'thumbnailcrosscheck') return ['Thumbnail Processing'];
+    if (s == 'thumbnailcrosschecking' || s == 'thumbnailcrosscheck') return ['Thumbnail Processing', 'Thumbnail Selection'];
     if (s == 'thumbnailprocessing') return ['Thumbnail Selection'];
-    if (s == 'mediacrosscheck') return ['Proofreading', 'Photo Editing', 'Video Editing'];
-    if (s == 'mediacrosscheck' || s == 'mediacrosschecking') return ['Photo Editing', 'Video Editing'];
-    if (s == 'readytopost') return ['Thumbnail Selection', 'Text Crosscheck', 'Proofreading', 'Media Uploading'];
+    if (s == 'mediacrosscheck' || s == 'mediacrosschecking') return ['Photo Editing', 'Video Editing', 'Editing', 'Writing'];
     if (s == 'mediauploading') return ['Media Cross Check', 'Photo Editing', 'Video Editing'];
     if (s == 'photosclean') return ['Ready to Post'];
     if (s == 'editing') return ['Writing'];
-    if (s == 'proofreading') return ['Editing', 'Media Cross Check', 'Thumbnail Cross checking'];
-    if (s == 'crosscheck' || s == 'textcrosscheck') return ['Proofreading'];
-    if (s == 'readytopost') return ['Text Crosscheck', 'Media Final Cross check', 'Proofreading'];
+    if (s == 'proofreading') return ['Editing', 'Photo Editing', 'Video Editing', 'Media Uploading', 'Media Cross Check', 'Thumbnail Cross checking', 'Thumbnail Processing', 'Writing'];
+    if (s == 'crosscheck' || s == 'textcrosscheck') return ['Proofreading', 'Editing', 'Photo Editing', 'Video Editing', 'Thumbnail Processing', 'Writing'];
+    if (s == 'readytopost') return ['Text Crosscheck', 'Proofreading', 'Media Uploading', 'Photo Editing', 'Video Editing', 'Thumbnail Selection', 'Thumbnail Processing'];
     return [];
   }
 
