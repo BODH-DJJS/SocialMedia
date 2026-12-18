@@ -57087,17 +57087,16 @@ aqy(a,b){var s=null
 A.cG(s,s,!0,s,new A.aIa(b),a,s,!0,t.z)},
 adG(a){var s=this,r=null
 A.cG(r,r,!0,r,new A.aHl(s,s.gcb().a5||B.b.aA(s.gcb().b.toLowerCase(),"combined")?s.gcb().b:"Post #"+s.gcb().b,a),a,r,!0,t.z)},
-gaor(){var s="Thumbnail Selection",r="Media Cross Check",q=this.gcb(),p=A.cn(q.c.toLowerCase()," ","")
-if(p==="thumbnailcrosschecking"||p==="thumbnailcrosscheck")return A.a(["Thumbnail Processing"],t.s)
-if(p==="thumbnailprocessing")return A.a([s],t.s)
-if(p==="mediacrosscheck")return A.a(["Proofreading","Photo Editing","Video Editing"],t.s)
-if(p==="mediacrosschecking")return A.a(["Photo Editing","Video Editing"],t.s)
-if(p==="readytopost")return A.a([s,"Text Crosscheck","Proofreading","Media Uploading"],t.s)
-if(p==="mediauploading")return A.a([r,"Photo Editing","Video Editing"],t.s)
-if(p==="photosclean")return A.a(["Ready to Post"],t.s)
-if(p==="editing")return A.a(["Writing"],t.s)
-if(p==="proofreading")return A.a(["Editing",r,"Thumbnail Cross checking"],t.s)
-if(p==="crosscheck"||p==="textcrosscheck")return A.a(["Proofreading"],t.s)
+gaor(){var s="Thumbnail Processing",r="Thumbnail Selection",q="Media Cross Check",p=this.gcb(),o=A.cn(p.c.toLowerCase()," ","")
+if(o==="thumbnailcrosschecking"||o==="thumbnailcrosscheck")return A.a([s,r],t.s)
+if(o==="thumbnailprocessing")return A.a([r],t.s)
+if(o==="mediacrosscheck"||o==="mediacrosschecking")return A.a(["Photo Editing","Video Editing","Editing","Writing"],t.s)
+if(o==="mediauploading")return A.a([q,"Photo Editing","Video Editing"],t.s)
+if(o==="photosclean")return A.a(["Ready to Post"],t.s)
+if(o==="editing")return A.a(["Writing"],t.s)
+if(o==="proofreading")return A.a(["Editing","Photo Editing","Video Editing","Media Uploading",q,"Thumbnail Cross checking",s,"Writing"],t.s)
+if(o==="crosscheck"||o==="textcrosscheck")return A.a(["Proofreading","Editing","Photo Editing","Video Editing",s,"Writing"],t.s)
+if(o==="readytopost")return A.a(["Text Crosscheck","Proofreading","Media Uploading","Photo Editing","Video Editing",r,s],t.s)
 return A.a([],t.s)},
 wF(){return this.aqC()},
 aqC(){var s=0,r=A.D(t.H),q,p=this,o,n,m,l,k,j,i,h,g,f,e,d
