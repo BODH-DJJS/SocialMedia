@@ -557,6 +557,12 @@ class EventProvider with ChangeNotifier {
           supaUpdates['DocLink'] = completedEvent.docLink;
         }
         _apiService.updateTaskInSupabase(t.taskId, supaUpdates);
+        FcmService.sendTaskPush(
+          email: t.assignee,
+          name: t.assigneeName,
+          postNo: t.postNo,
+          stage: t.stage,
+        );
       }
     }
 
