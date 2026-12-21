@@ -317,8 +317,8 @@ class _AdminAssignScreenState extends State<AdminAssignScreen> {
       // Auto-populate default due dates for any unassigned due dates
       _applyDefaultDueDates(force: false);
 
-      // Auto-select Creative Head by State if not already assigned
-      if (_selectedCreativeHead == null) {
+      // Auto-select Creative Head by State
+      {
         final stateStr = (_postData['State'] ?? _postData['state'] ?? '').toString().trim().toLowerCase();
         final branchStr = (_postData['Branch'] ?? '').toString().trim().toLowerCase();
         const zone1 = [
