@@ -1571,33 +1571,37 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
           ),
         ),
 
-        // Horizontal Kanban Board for SM Development (13 steps)
+        // Stacked Sections (Text, Media, Thumbnail) like Social Media
         Expanded(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              return Scrollbar(
-                thumbVisibility: true,
-                child: SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(minWidth: constraints.maxWidth),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          child: ListView(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            children: [
+              for (final sec in [
+                if (_smTrackFilter == 'All' || _smTrackFilter == 'Text')
+                  {'title': '✍️ Text & Planning Workflow', 'groups': ['planning', 'content']},
+                if (_smTrackFilter == 'All' || _smTrackFilter == 'Media')
+                  {'title': '🎬 Media & Publishing Workflow', 'groups': ['media', 'clean-up', 'publishing']},
+                if (_smTrackFilter == 'All' || _smTrackFilter == 'Thumbnail')
+                  {'title': '🖼️ Thumbnail Workflow', 'groups': ['thumbnail']},
+              ]) ...[
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(6, 10, 6, 6),
+                  child: Text(
+                    sec['title'] as String,
+                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF1A237E)),
+                  ),
+                ),
+                SizedBox(
+                  height: 460,
+                  child: Scrollbar(
+                    thumbVisibility: true,
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: _smStageConfigs.asMap().entries.where((entry) {
-                          if (_smTrackFilter == 'All') return true;
                           final group = (entry.value['group'] as String).toLowerCase();
-                          if (_smTrackFilter == 'Text') {
-                            return group == 'content' || group == 'planning';
-                          }
-                          if (_smTrackFilter == 'Media') {
-                            return group == 'media' || group == 'clean-up' || group == 'publishing';
-                          }
-                          if (_smTrackFilter == 'Thumbnail') {
-                            return group == 'thumbnail';
-                          }
-                          return true;
+                          return (sec['groups'] as List<String>).contains(group);
                         }).map((entry) {
                           final idx = entry.key;
                           final cfg = entry.value;
@@ -1625,8 +1629,9 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
                     ),
                   ),
                 ),
-              );
-            },
+                const SizedBox(height: 12),
+              ],
+            ],
           ),
         ),
       ],
