@@ -750,8 +750,12 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
                   style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
                 ),
                 onPressed: () async {
-                  // Fetch the latest assignees/users before opening the creation dialog
-                  await context.read<EventProvider>().fetchDevUsers();
+                  final ep = context.read<EventProvider>();
+                  if (ep.devUsers.isEmpty) {
+                    await ep.fetchDevUsers();
+                  } else {
+                    ep.fetchDevUsers();
+                  }
                   if (!mounted) return;
                   if (_tabController.index == 1) {
                     _showCreateSmProjectDialog(context);
