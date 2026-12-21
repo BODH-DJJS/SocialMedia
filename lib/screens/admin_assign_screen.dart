@@ -297,6 +297,8 @@ class _AdminAssignScreenState extends State<AdminAssignScreen> {
         } else if (stage == 'photosclean') {
           _selectedPhotosClean = assignee;
           _photosCleanDue = dueDate;
+        } else if (stage == 'creativehead') {
+          _selectedCreativeHead = assignee;
         } else if (stage == 'photoediting') {
           _selectedPhotoEdit = assignee;
           _photoEditDue = dueDate;
@@ -314,6 +316,25 @@ class _AdminAssignScreenState extends State<AdminAssignScreen> {
 
       // Auto-populate default due dates for any unassigned due dates
       _applyDefaultDueDates(force: false);
+
+      // Auto-select Creative Head by State if not already assigned
+      if (_selectedCreativeHead == null) {
+        final st = (widget.post['State'] ?? '').toString().trim().toLowerCase();
+        const zone1 = {
+          'punjab', 'haryana', 'madhya pradesh', 'rajasthan', 'uttarakhand',
+          'himachal pradesh', 'jammu & kashmir', 'jammu &kashmir', 'jammu and kashmir',
+          'assam', 'chhattisgarh', 'orissa', 'odisha', 'gujarat',
+        };
+        const zone2 = {
+          'bihar-jharkhand', 'bihar', 'jharkhand', 'maharashtra', 'uttar pradesh',
+          'delhi', 'andhra pradesh', 'karnataka', 'kerala', 'tamil nadu', 'telangana',
+        };
+        if (zone1.contains(st)) {
+          _selectedCreativeHead = 'anupamarajput01@gmail.com';
+        } else if (zone2.contains(st)) {
+          _selectedCreativeHead = 'monty.djjs@gmail.com';
+        }
+      }
     });
   }
 
@@ -720,6 +741,7 @@ class _AdminAssignScreenState extends State<AdminAssignScreen> {
     }
 
     if (_selectedPhotosClean != null) assignees['Photos Clean'] = _selectedPhotosClean!;
+    if (_selectedCreativeHead != null) assignees['Creative Head'] = _selectedCreativeHead!;
     
     if (_mediaMode.toLowerCase().contains('photo')) {
       if (_selectedPhotoEdit != null) assignees['Photo Editing'] = _selectedPhotoEdit!;
