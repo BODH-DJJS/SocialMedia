@@ -1292,8 +1292,21 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
                           final cadence = cfg['cadence'] as int;
 
                           final stageTasks = filteredTasks
-                              .where((t) => t.stage.toLowerCase() == stageName.toLowerCase() &&
-                                            _isTaskEligibleForStageColumn(t, streamTasks, _statusFilter))
+                              .where((t) {
+                                if (t.stage.toLowerCase() != stageName.toLowerCase()) return false;
+                                if (!_isTaskEligibleForStageColumn(t, streamTasks, _statusFilter)) return false;
+                                // Hide Unassigned Photo/Video Editing if the other media track is assigned for this project
+                                if (t.assigneeEmail.trim().isEmpty &&
+                                    (stageName == 'Photo Editing' || stageName == 'Video Editing')) {
+                                  final otherStage = stageName == 'Photo Editing' ? 'Video Editing' : 'Photo Editing';
+                                  final otherAssigned = streamTasks.any((o) =>
+                                      o.projectId == t.projectId &&
+                                      o.stage == otherStage &&
+                                      o.assigneeEmail.trim().isNotEmpty);
+                                  if (otherAssigned) return false;
+                                }
+                                return true;
+                              })
                               .toList();
 
                           return _buildKanbanColumn(
@@ -1615,8 +1628,21 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
                           final group = cfg['group'] as String;
 
                           final stageTasks = filteredTasks
-                              .where((t) => t.stage.toLowerCase() == stageName.toLowerCase() &&
-                                            _isTaskEligibleForStageColumn(t, streamTasks, _statusFilter))
+                              .where((t) {
+                                if (t.stage.toLowerCase() != stageName.toLowerCase()) return false;
+                                if (!_isTaskEligibleForStageColumn(t, streamTasks, _statusFilter)) return false;
+                                // Hide Unassigned Photo/Video Editing if the other media track is assigned for this project
+                                if (t.assigneeEmail.trim().isEmpty &&
+                                    (stageName == 'Photo Editing' || stageName == 'Video Editing')) {
+                                  final otherStage = stageName == 'Photo Editing' ? 'Video Editing' : 'Photo Editing';
+                                  final otherAssigned = streamTasks.any((o) =>
+                                      o.projectId == t.projectId &&
+                                      o.stage == otherStage &&
+                                      o.assigneeEmail.trim().isNotEmpty);
+                                  if (otherAssigned) return false;
+                                }
+                                return true;
+                              })
                               .toList();
 
                           return _buildKanbanColumn(
@@ -1862,8 +1888,21 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
                           final group = cfg['group'] as String;
 
                           final stageTasks = filteredTasks
-                              .where((t) => t.stage.toLowerCase() == stageName.toLowerCase() &&
-                                            _isTaskEligibleForStageColumn(t, streamTasks, _statusFilter))
+                              .where((t) {
+                                if (t.stage.toLowerCase() != stageName.toLowerCase()) return false;
+                                if (!_isTaskEligibleForStageColumn(t, streamTasks, _statusFilter)) return false;
+                                // Hide Unassigned Photo/Video Editing if the other media track is assigned for this project
+                                if (t.assigneeEmail.trim().isEmpty &&
+                                    (stageName == 'Photo Editing' || stageName == 'Video Editing')) {
+                                  final otherStage = stageName == 'Photo Editing' ? 'Video Editing' : 'Photo Editing';
+                                  final otherAssigned = streamTasks.any((o) =>
+                                      o.projectId == t.projectId &&
+                                      o.stage == otherStage &&
+                                      o.assigneeEmail.trim().isNotEmpty);
+                                  if (otherAssigned) return false;
+                                }
+                                return true;
+                              })
                               .toList();
 
                           return _buildKanbanColumn(
@@ -2108,8 +2147,21 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
                           final group = cfg['group'] as String;
 
                           final stageTasks = filteredTasks
-                              .where((t) => t.stage.toLowerCase() == stageName.toLowerCase() &&
-                                            _isTaskEligibleForStageColumn(t, streamTasks, _statusFilter))
+                              .where((t) {
+                                if (t.stage.toLowerCase() != stageName.toLowerCase()) return false;
+                                if (!_isTaskEligibleForStageColumn(t, streamTasks, _statusFilter)) return false;
+                                // Hide Unassigned Photo/Video Editing if the other media track is assigned for this project
+                                if (t.assigneeEmail.trim().isEmpty &&
+                                    (stageName == 'Photo Editing' || stageName == 'Video Editing')) {
+                                  final otherStage = stageName == 'Photo Editing' ? 'Video Editing' : 'Photo Editing';
+                                  final otherAssigned = streamTasks.any((o) =>
+                                      o.projectId == t.projectId &&
+                                      o.stage == otherStage &&
+                                      o.assigneeEmail.trim().isNotEmpty);
+                                  if (otherAssigned) return false;
+                                }
+                                return true;
+                              })
                               .toList();
 
                           return _buildKanbanColumn(
