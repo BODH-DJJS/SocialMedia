@@ -319,7 +319,7 @@ class _AdminAssignScreenState extends State<AdminAssignScreen> {
 
       // Auto-select Creative Head by State if not already assigned
       if (_selectedCreativeHead == null) {
-        final st = (widget.post['State'] ?? '').toString().trim().toLowerCase();
+        final st = (_postData['State'] ?? '').toString().trim().toLowerCase();
         const zone1 = {
           'punjab', 'haryana', 'madhya pradesh', 'rajasthan', 'uttarakhand',
           'himachal pradesh', 'jammu & kashmir', 'jammu &kashmir', 'jammu and kashmir',
