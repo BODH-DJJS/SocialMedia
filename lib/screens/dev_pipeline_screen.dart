@@ -539,6 +539,19 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
         ));
       }
 
+      // 0. Ideation / Planning Doc (Available at all stages)
+      final ideationUrl = (findSibling('Ideation')?.docLink ?? '').trim();
+      if (ideationUrl.isNotEmpty) {
+        items.add(_PreviousDocItem(
+          label: 'Ideation / Planning Doc',
+          shortLabel: 'Ideation',
+          url: ideationUrl,
+          isViewMode: false,
+          color: const Color(0xFF7B1FA2),
+          icon: Icons.lightbulb_outline,
+        ));
+      }
+
       // 2. Editing Doc (Always View Mode for any subsequent stage)
       if (!isWriting && !isEditing && editingUrl.isNotEmpty) {
         items.add(_PreviousDocItem(
@@ -591,7 +604,7 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
   Widget build(BuildContext context) {
     final devProvider = context.watch<DevPipelineProvider>();
     final auth = context.watch<AuthProvider>();
-    final isAdmin = auth.role.toLowerCase() == 'admin';
+    final isAdmin = auth.role.toLowerCase().contains('admin');
 
     return Scaffold(
       backgroundColor: const Color(0xFFF4F6F9),
