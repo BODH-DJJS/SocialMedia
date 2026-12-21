@@ -203,12 +203,6 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
       'group': 'Media',
     },
     {
-      'name': 'Media Final Cross check',
-      'icon': Icons.fact_check_rounded,
-      'color': Color(0xFF2ECC71),
-      'group': 'Media',
-    },
-    {
       'name': 'Ready to Post',
       'icon': Icons.send_rounded,
       'color': Color(0xFFE91E63),
@@ -4989,7 +4983,6 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
                       addIfAssigned('Video Editing', smAssignees['Video Editor']);
                     }
                     addIfAssigned('Media Cross Check', smAssignees['Media CrossChecker']);
-                    addIfAssigned('Media Final Cross check', smAssignees['Media CrossChecker']);
                     addIfAssigned('Ready to Post', smAssignees['Uploader']);
 
                     final res = await devProv.createProject(
