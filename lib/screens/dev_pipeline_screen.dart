@@ -4603,7 +4603,6 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
       {'role': 'Video Editor', 'stage': 'Video Editing', 'group': 'Media'},
       {'role': 'Media CrossChecker', 'stage': 'Media Cross Check (1 & 2)', 'group': 'Media'},
       {'role': 'Uploader', 'stage': 'Ready to Post', 'group': 'Publishing'},
-      {'role': 'Photo Selector', 'stage': 'Photos Clean', 'group': 'Clean-up'},
     ];
 
     final eventProvider = context.read<EventProvider>();
@@ -4925,7 +4924,6 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
                     addIfAssigned('Media Cross Check', smAssignees['Media CrossChecker']);
                     addIfAssigned('Media Final Cross check', smAssignees['Media CrossChecker']);
                     addIfAssigned('Ready to Post', smAssignees['Uploader']);
-                    addIfAssigned('Photos Clean', smAssignees['Photo Selector']);
 
                     final res = await devProv.createProject(
                           stream: 'SM Development',
