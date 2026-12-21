@@ -521,6 +521,10 @@ class _AdminAssignScreenState extends State<AdminAssignScreen> {
       if (role == 'Photo Selector') {
         return _userHasRole(u, 'Photo Selector') || _userHasRole(u, 'Photo Editor') || _userHasRole(u, 'Uploader') || _userHasRole(u, 'Admin');
       }
+      if (role == 'Creative Head') {
+        final r = (u['role'] ?? '').toString().toLowerCase();
+        return r.contains('creative head');
+      }
       return _userHasRole(u, role) || _userHasRole(u, 'Admin');
     }).toList();
 
