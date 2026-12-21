@@ -319,19 +319,19 @@ class _AdminAssignScreenState extends State<AdminAssignScreen> {
 
       // Auto-select Creative Head by State if not already assigned
       if (_selectedCreativeHead == null) {
-        final st = (_postData['State'] ?? _postData['state'] ?? '').toString().trim().toLowerCase();
-        const zone1 = {
+        final st = '${_postData['State'] ?? _postData['state'] ?? ''} ${_postData['Branch'] ?? ''}'.trim().toLowerCase();
+        const zone1 = [
           'punjab', 'haryana', 'madhya pradesh', 'rajasthan', 'uttarakhand',
           'himachal pradesh', 'jammu & kashmir', 'jammu &kashmir', 'jammu and kashmir',
           'assam', 'chhattisgarh', 'orissa', 'odisha', 'gujarat',
-        };
-        const zone2 = {
+        ];
+        const zone2 = [
           'bihar-jharkhand', 'bihar', 'jharkhand', 'maharashtra', 'uttar pradesh',
           'delhi', 'andhra pradesh', 'karnataka', 'kerala', 'tamil nadu', 'telangana',
-        };
-        if (zone1.contains(st)) {
+        ];
+        if (zone1.any((z) => st.contains(z))) {
           _selectedCreativeHead = 'anupamarajput01@gmail.com';
-        } else if (zone2.contains(st)) {
+        } else if (zone2.any((z) => st.contains(z))) {
           _selectedCreativeHead = 'monty.djjs@gmail.com';
         }
       }
