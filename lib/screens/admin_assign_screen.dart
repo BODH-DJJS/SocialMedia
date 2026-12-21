@@ -48,6 +48,7 @@ class _AdminAssignScreenState extends State<AdminAssignScreen> {
   String? _selectedThumbnailCrosscheck;
   String? _selectedPhotosClean;
   String? _selectedPhotoEdit;
+  String? _selectedCreativeHead;
   String? _selectedVideoEdit;
   String? _selectedMediaCheck;
   String? _selectedMediaFinalCheck;
@@ -1503,6 +1504,9 @@ class _AdminAssignScreenState extends State<AdminAssignScreen> {
                             ],
                           ),
                           
+                          const SizedBox(height: 16),
+                          _buildUserDropdown('Creative Head (Auto by State)', 'Creative Head', _selectedCreativeHead, (v) => setState(() => _selectedCreativeHead = v)),
+
                           if (_mediaMode.toLowerCase().contains('photo')) ...[
                             const SizedBox(height: 20),
                             Row(
