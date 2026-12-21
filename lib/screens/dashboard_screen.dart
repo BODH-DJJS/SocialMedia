@@ -1431,12 +1431,6 @@ class _DashboardScreenState extends State<DashboardScreen>
 
     final mediaStages = [
       (
-        'Creative Head',
-        filteredEvents.where((e) => e.stage == 'Creative Head').toList(),
-        Colors.deepPurple,
-        Icons.palette_outlined,
-      ),
-      (
         'Photo Editing',
         filteredEvents.where((e) => e.stage == 'Photo Editing').toList(),
         Colors.indigo,

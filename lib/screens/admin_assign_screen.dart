@@ -741,7 +741,6 @@ class _AdminAssignScreenState extends State<AdminAssignScreen> {
     }
 
     if (_selectedPhotosClean != null) assignees['Photos Clean'] = _selectedPhotosClean!;
-    if (_selectedCreativeHead != null) assignees['Creative Head'] = _selectedCreativeHead!;
     
     if (_mediaMode.toLowerCase().contains('photo')) {
       if (_selectedPhotoEdit != null) assignees['Photo Editing'] = _selectedPhotoEdit!;
