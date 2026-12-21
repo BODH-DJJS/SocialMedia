@@ -319,7 +319,8 @@ class _AdminAssignScreenState extends State<AdminAssignScreen> {
 
       // Auto-select Creative Head by State if not already assigned
       if (_selectedCreativeHead == null) {
-        final st = '${_postData['State'] ?? _postData['state'] ?? ''} ${_postData['Branch'] ?? ''}'.trim().toLowerCase();
+        final stateStr = (_postData['State'] ?? _postData['state'] ?? '').toString().trim().toLowerCase();
+        final branchStr = (_postData['Branch'] ?? '').toString().trim().toLowerCase();
         const zone1 = [
           'punjab', 'haryana', 'madhya pradesh', 'rajasthan', 'uttarakhand',
           'himachal pradesh', 'jammu & kashmir', 'jammu &kashmir', 'jammu and kashmir',
@@ -329,9 +330,16 @@ class _AdminAssignScreenState extends State<AdminAssignScreen> {
           'bihar-jharkhand', 'bihar', 'jharkhand', 'maharashtra', 'uttar pradesh',
           'delhi', 'andhra pradesh', 'karnataka', 'kerala', 'tamil nadu', 'telangana',
         ];
-        if (zone1.any((z) => st.contains(z))) {
+        bool isZone1(String s) => s == 'mp' || zone1.any((z) => s.contains(z));
+        bool isZone2(String s) => zone2.any((z) => s.contains(z));
+
+        if (isZone1(stateStr)) {
           _selectedCreativeHead = 'anupamarajput01@gmail.com';
-        } else if (zone2.any((z) => st.contains(z))) {
+        } else if (isZone2(stateStr)) {
+          _selectedCreativeHead = 'monty.djjs@gmail.com';
+        } else if (isZone1(branchStr)) {
+          _selectedCreativeHead = 'anupamarajput01@gmail.com';
+        } else if (isZone2(branchStr)) {
           _selectedCreativeHead = 'monty.djjs@gmail.com';
         }
       }
