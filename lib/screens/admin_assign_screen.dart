@@ -49,6 +49,8 @@ class _AdminAssignScreenState extends State<AdminAssignScreen> {
   String? _selectedPhotosClean;
   String? _selectedPhotoEdit;
   String? _selectedCreativeHead;
+  String? _selectedMediaUpload;
+  DateTime? _mediaUploadDue;
   String? _selectedVideoEdit;
   String? _selectedMediaCheck;
   String? _selectedMediaFinalCheck;
@@ -308,6 +310,9 @@ class _AdminAssignScreenState extends State<AdminAssignScreen> {
         } else if (stage == 'mediacrosscheck') {
           _selectedMediaCheck = assignee;
           _mediaCheckDue = dueDate;
+        } else if (stage == 'mediauploading') {
+          _selectedMediaUpload = assignee;
+          _mediaUploadDue = dueDate;
         } else if (stage == 'mediafinalcrosscheck' || stage == 'mediafinalcrosschecking') {
           _selectedMediaFinalCheck = assignee;
           _mediaFinalCheckDue = dueDate;
@@ -760,6 +765,7 @@ class _AdminAssignScreenState extends State<AdminAssignScreen> {
       if (_selectedVideoEdit != null) assignees['Video Editing'] = _selectedVideoEdit!;
     }
     if (_selectedMediaCheck != null) assignees['Media Cross Check'] = _selectedMediaCheck!;
+    if (_selectedMediaUpload != null) assignees['Media Uploading'] = _selectedMediaUpload!;
 
     final dueDates = <String, String>{};
     if (_writingDue != null) dueDates['Writing'] = _writingDue!.toIso8601String();
@@ -769,6 +775,7 @@ class _AdminAssignScreenState extends State<AdminAssignScreen> {
       dueDates['Text Crosscheck'] = _crosscheckDue!.toIso8601String();
       dueDates['Cross check'] = _crosscheckDue!.toIso8601String();
     }
+    if (_mediaUploadDue != null) dueDates['Media Uploading'] = _mediaUploadDue!.toIso8601String();
     if (_uploaderDue != null) dueDates['Ready to Post'] = _uploaderDue!.toIso8601String();
     
     if (_publishPlatform.toLowerCase().contains('insta') && _mediaMode.toLowerCase().contains('video')) {
@@ -1409,6 +1416,15 @@ class _AdminAssignScreenState extends State<AdminAssignScreen> {
                             maxLines: 3,
                             decoration: const InputDecoration(hintText: 'Enter guidelines for writers...'),
                           ),
+                          const SizedBox(height: 20),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(flex: 2, child: _buildUserDropdown('Media Uploading', 'Media Uploader', _selectedMediaUpload, (v) => setState(() => _selectedMediaUpload = v))),
+                              const SizedBox(width: 12),
+                              Expanded(flex: 1, child: _buildDateField('Due Date', _mediaUploadDue, (d) => setState(() => _mediaUploadDue = d))),
+                            ],
+                          ),
                         ],
                       ),
                     ),
@@ -1569,6 +1585,15 @@ class _AdminAssignScreenState extends State<AdminAssignScreen> {
                               Expanded(flex: 2, child: _buildUserDropdown('Media Cross Check', 'Media CrossChecker', _selectedMediaCheck, (v) => setState(() => _selectedMediaCheck = v))),
                               const SizedBox(width: 12),
                               Expanded(flex: 1, child: _buildDateField('Due Date', _mediaCheckDue, (d) => setState(() => _mediaCheckDue = d))),
+                            ],
+                          ),
+                          const SizedBox(height: 20),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(flex: 2, child: _buildUserDropdown('Media Uploading', 'Media Uploader', _selectedMediaUpload, (v) => setState(() => _selectedMediaUpload = v))),
+                              const SizedBox(width: 12),
+                              Expanded(flex: 1, child: _buildDateField('Due Date', _mediaUploadDue, (d) => setState(() => _mediaUploadDue = d))),
                             ],
                           ),
                         ],
