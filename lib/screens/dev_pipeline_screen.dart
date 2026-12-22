@@ -208,12 +208,6 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
       'color': Color(0xFF009688),
       'group': 'Media',
     },
-    {
-      'name': 'Photos Clean',
-      'icon': Icons.cleaning_services_rounded,
-      'color': Color(0xFF607D8B),
-      'group': 'Publish',
-    },
   ];
 
   final List<Map<String, dynamic>> _webStageConfigs = [
