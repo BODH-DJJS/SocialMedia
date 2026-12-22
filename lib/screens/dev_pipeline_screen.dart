@@ -161,6 +161,12 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
       'group': 'Content',
     },
     {
+      'name': 'Ready to Post',
+      'icon': Icons.send_rounded,
+      'color': Color(0xFFE91E63),
+      'group': 'Content',
+    },
+    {
       'name': 'Thumbnail Selection',
       'icon': Icons.image_search_rounded,
       'color': Color(0xFFF39C12),
@@ -201,12 +207,6 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
       'icon': Icons.cloud_upload_rounded,
       'color': Color(0xFF009688),
       'group': 'Media',
-    },
-    {
-      'name': 'Ready to Post',
-      'icon': Icons.send_rounded,
-      'color': Color(0xFFE91E63),
-      'group': 'Publish',
     },
     {
       'name': 'Photos Clean',
@@ -284,6 +284,12 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
       'name': 'Text Crosscheck',
       'icon': Icons.verified_outlined,
       'color': Color(0xFF27AE60),
+      'group': 'Content',
+    },
+    {
+      'name': 'Ready to Post',
+      'icon': Icons.send_rounded,
+      'color': Color(0xFFE91E63),
       'group': 'Content',
     },
     {
