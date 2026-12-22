@@ -197,6 +197,12 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
       'group': 'Media',
     },
     {
+      'name': 'Media Uploading',
+      'icon': Icons.cloud_upload_rounded,
+      'color': Color(0xFF009688),
+      'group': 'Media',
+    },
+    {
       'name': 'Ready to Post',
       'icon': Icons.send_rounded,
       'color': Color(0xFFE91E63),
