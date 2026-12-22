@@ -1351,11 +1351,51 @@ class _DashboardScreenState extends State<DashboardScreen>
 
   // ── KANBAN ──
   Widget _buildKanbanBoard(EventProvider provider) {
+    final auth = context.read<AuthProvider>();
+    final userRole = (auth.role ?? '').toLowerCase();
+    final isZone1Head = userRole.contains('creative head - zone 1') && !userRole.contains('admin');
+    final isZone2Head = userRole.contains('creative head - zone 2') && !userRole.contains('admin');
+
+    Map<String, String>? postStateMap;
+    if (isZone1Head || isZone2Head) {
+      postStateMap = <String, String>{};
+      for (final p in provider.rawPosts) {
+        final pNo = (p['PostNo'] ?? '').toString().trim();
+        if (pNo.isNotEmpty) {
+          final st = '${p['State'] ?? p['state'] ?? ''} ${p['Branch'] ?? ''}'.trim().toLowerCase();
+          postStateMap[pNo] = st;
+        }
+      }
+    }
+
+    const zone1States = [
+      'punjab', 'haryana', 'madhya pradesh', 'rajasthan', 'uttarakhand',
+      'himachal pradesh', 'jammu & kashmir', 'jammu &kashmir', 'jammu and kashmir',
+      'assam', 'chhattisgarh', 'orissa', 'odisha', 'gujarat',
+    ];
+    const zone2States = [
+      'bihar-jharkhand', 'bihar', 'jharkhand', 'maharashtra', 'uttar pradesh',
+      'delhi', 'andhra pradesh', 'karnataka', 'kerala', 'tamil nadu', 'telangana',
+    ];
+
     final unavail = _getUnavailablePostNos(provider);
     final wQuery = _workflowSearchController.text.trim().toLowerCase();
     final filteredEvents = provider.events.where((e) {
       if (e.status == 'Done') return false;
       if (_isTaskUnavailable(e, unavail)) return false;
+      if (isZone1Head || isZone2Head) {
+        final stageLower = e.stage.toLowerCase();
+        final isMediaOrThumb = stageLower.contains('photo') ||
+            stageLower.contains('video') ||
+            stageLower.contains('media') ||
+            stageLower.contains('thumbnail');
+        if (!isMediaOrThumb) return false;
+        final st = postStateMap?[e.postNo.trim()] ?? e.branch.toLowerCase();
+        final matchesZone = isZone1Head
+            ? (st == 'mp' || zone1States.any((z) => st.contains(z)))
+            : zone2States.any((z) => st.contains(z));
+        if (!matchesZone) return false;
+      }
       if (wQuery.isEmpty) return true;
       return e.postNo.toLowerCase().contains(wQuery) ||
           e.branch.toLowerCase().contains(wQuery) ||
