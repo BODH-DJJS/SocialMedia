@@ -347,6 +347,9 @@ class _AdminAssignScreenState extends State<AdminAssignScreen> {
         } else if (isZone2(branchStr)) {
           _selectedCreativeHead = 'monty.djjs@gmail.com';
         }
+        if (_selectedMediaUpload == null && _selectedCreativeHead != null) {
+          _selectedMediaUpload = _selectedCreativeHead;
+        }
       }
     });
   }
