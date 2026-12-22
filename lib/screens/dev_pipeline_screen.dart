@@ -3365,7 +3365,7 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
                                   ),
                                 ),
                               ],
-                              if (bestThumbnailFolder.isNotEmpty && task.stage.toLowerCase() != 'thumbnail selection') ...[
+                              if (bestThumbnailFolder.isNotEmpty && task.stage.toLowerCase() != 'thumbnail selection' && task.stage.toLowerCase() != 'thumbnail processing') ...[
                                 const SizedBox(height: 8),
                                 SizedBox(
                                   width: double.infinity,
@@ -3463,7 +3463,7 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
                                   ),
                                 ),
                               ],
-                              if (bestThumbnailFolder.isNotEmpty && task.stage.toLowerCase() != 'thumbnail selection') ...[
+                              if (bestThumbnailFolder.isNotEmpty && task.stage.toLowerCase() != 'thumbnail selection' && task.stage.toLowerCase() != 'thumbnail processing') ...[
                                 const SizedBox(height: 8),
                                 SizedBox(
                                   width: double.infinity,
