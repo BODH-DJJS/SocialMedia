@@ -539,10 +539,10 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
         ));
       }
 
-      // 0. Ideation / Planning Doc (Available at all stages)
+      // 0. Ideation / Planning Doc (Available at all stages, always first)
       final ideationUrl = (findSibling('Ideation')?.docLink ?? '').trim();
       if (ideationUrl.isNotEmpty) {
-        items.add(_PreviousDocItem(
+        items.insert(0, _PreviousDocItem(
           label: 'Ideation / Planning Doc',
           shortLabel: 'Ideation',
           url: ideationUrl,
