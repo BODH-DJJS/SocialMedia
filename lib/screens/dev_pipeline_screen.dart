@@ -137,12 +137,6 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
 
   final List<Map<String, dynamic>> _smStageConfigs = [
     {
-      'name': 'Ideation',
-      'icon': Icons.lightbulb_outline_rounded,
-      'color': Color(0xFF7B1FA2),
-      'group': 'Planning',
-    },
-    {
       'name': 'Writing',
       'icon': Icons.draw_outlined,
       'color': Color(0xFF8E44AD),
