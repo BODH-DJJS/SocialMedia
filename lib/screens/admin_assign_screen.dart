@@ -612,8 +612,8 @@ class _AdminAssignScreenState extends State<AdminAssignScreen> {
       }
     }
 
-    // Auto-select first non-admin user if value is null AND it is a new assignment (skip for Creative Head, which is auto-selected by State)
-    if (role != 'Creative Head' && !isInitialized && (safeValue == null || safeValue.isEmpty) && firstNonAdminEmail != null && firstNonAdminEmail.isNotEmpty) {
+    // Auto-select first non-admin user if value is null AND it is a new assignment (skip for Creative Head / Media Uploader, which are auto-selected by State)
+    if (role != 'Creative Head' && role != 'Media Uploader' && !isInitialized && (safeValue == null || safeValue.isEmpty) && firstNonAdminEmail != null && firstNonAdminEmail.isNotEmpty) {
       final defaultEmail = firstNonAdminEmail;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) onChanged(defaultEmail);
