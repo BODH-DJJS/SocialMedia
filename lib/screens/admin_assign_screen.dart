@@ -743,7 +743,6 @@ class _AdminAssignScreenState extends State<AdminAssignScreen> {
       assignees['Text Crosscheck'] = _selectedCrosscheck!;
       assignees['Cross check'] = _selectedCrosscheck!;
     }
-    if (_selectedMediaFinalCheck != null) assignees['Media Final Cross check'] = _selectedMediaFinalCheck!;
     if (_selectedUploader != null) assignees['Ready to Post'] = _selectedUploader!;
     
     if (_publishPlatform.toLowerCase().contains('insta') && _mediaMode.toLowerCase().contains('video')) {
@@ -770,7 +769,6 @@ class _AdminAssignScreenState extends State<AdminAssignScreen> {
       dueDates['Text Crosscheck'] = _crosscheckDue!.toIso8601String();
       dueDates['Cross check'] = _crosscheckDue!.toIso8601String();
     }
-    if (_mediaFinalCheckDue != null) dueDates['Media Final Cross check'] = _mediaFinalCheckDue!.toIso8601String();
     if (_uploaderDue != null) dueDates['Ready to Post'] = _uploaderDue!.toIso8601String();
     
     if (_publishPlatform.toLowerCase().contains('insta') && _mediaMode.toLowerCase().contains('video')) {
@@ -1571,15 +1569,6 @@ class _AdminAssignScreenState extends State<AdminAssignScreen> {
                               Expanded(flex: 2, child: _buildUserDropdown('Media Cross Check', 'Media CrossChecker', _selectedMediaCheck, (v) => setState(() => _selectedMediaCheck = v))),
                               const SizedBox(width: 12),
                               Expanded(flex: 1, child: _buildDateField('Due Date', _mediaCheckDue, (d) => setState(() => _mediaCheckDue = d))),
-                            ],
-                          ),
-                          const SizedBox(height: 20),
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(flex: 2, child: _buildUserDropdown('Media Final Cross check', 'Media CrossChecker', _selectedMediaFinalCheck, (v) => setState(() => _selectedMediaFinalCheck = v))),
-                              const SizedBox(width: 12),
-                              Expanded(flex: 1, child: _buildDateField('Due Date', _mediaFinalCheckDue, (d) => setState(() => _mediaFinalCheckDue = d))),
                             ],
                           ),
                         ],
