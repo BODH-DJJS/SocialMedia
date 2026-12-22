@@ -1585,7 +1585,7 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
                 if (_smTrackFilter == 'All' || _smTrackFilter == 'Text')
                   {'title': '✍️ Text & Planning Workflow', 'groups': ['planning', 'content']},
                 if (_smTrackFilter == 'All' || _smTrackFilter == 'Media')
-                  {'title': '🎬 Media & Publishing Workflow', 'groups': ['media', 'clean-up', 'publishing']},
+                  {'title': '🎬 Media & Publishing Workflow', 'groups': ['media', 'clean-up', 'publish', 'publishing']},
                 if (_smTrackFilter == 'All' || _smTrackFilter == 'Thumbnail')
                   {'title': '🖼️ Thumbnail Workflow', 'groups': ['thumbnail']},
               ]) ...[
