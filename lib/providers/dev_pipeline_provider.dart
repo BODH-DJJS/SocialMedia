@@ -162,7 +162,8 @@ class DevPipelineProvider with ChangeNotifier {
       });
 
       if (resp['success'] == true) {
-        await fetchDevData();
+        // Refresh in background so UI responds immediately
+        fetchDevData();
         return true;
       } else {
         task.status = oldStatus;
@@ -177,6 +178,10 @@ class DevPipelineProvider with ChangeNotifier {
   }
 
   Future<bool> redoTask(DevTask task, String reason) async {
+    final oldStatus = task.status;
+    task.status = 'Waiting';
+    notifyListeners();
+
     try {
       final resp = await _apiService.postData({
         'action': 'redoDevTask',
@@ -185,11 +190,16 @@ class DevPipelineProvider with ChangeNotifier {
       });
 
       if (resp['success'] == true) {
-        await fetchDevData();
+        // Refresh in background so UI responds immediately
+        fetchDevData();
         return true;
       }
+      task.status = oldStatus;
+      notifyListeners();
       return false;
     } catch (e) {
+      task.status = oldStatus;
+      notifyListeners();
       return false;
     }
   }
