@@ -519,7 +519,7 @@ class EventProvider with ChangeNotifier {
       'mediacrosscheck': ['photoediting', 'videoediting'],
       'mediauploading': ['mediacrosscheck'],
       'mediafinalcrosscheck': ['proofreading', 'mediacrosscheck', 'thumbnailcrosschecking'],
-      'readytopost': ['textcrosscheck', 'mediauploading'],
+      'readytopost': ['textcrosscheck', 'mediauploading', 'thumbnailcrosschecking'],
       'photosclean': ['readytopost'],
     };
 
