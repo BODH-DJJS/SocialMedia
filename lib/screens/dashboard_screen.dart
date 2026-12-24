@@ -1381,7 +1381,7 @@ class _DashboardScreenState extends State<DashboardScreen>
     final unavail = _getUnavailablePostNos(provider);
     final wQuery = _workflowSearchController.text.trim().toLowerCase();
     final filteredEvents = provider.events.where((e) {
-      if (e.status == 'Done') return false;
+      if (e.status == 'Done' || e.status == 'Waiting') return false;
       if (_isTaskUnavailable(e, unavail)) return false;
       if (isZone1Head || isZone2Head) {
         final stageLower = e.stage.toLowerCase();
