@@ -614,6 +614,11 @@ class EventProvider with ChangeNotifier {
         } else if (targetNorm == 'proofreading' && (s == 'textcrosscheck' || s == 'crosscheck' || s == 'mediafinalcrosscheck' || s == 'mediafinalcrosschecking') && e.status != 'Done') {
           e.status = 'Waiting';
           _apiService.updateTaskInSupabase(e.taskId, {'Status': 'Waiting'});
+        } else if ((targetNorm == 'videoediting' || targetNorm == 'photoediting') &&
+            (s == 'mediacrosscheck' || s == 'mediauploading' || s == 'proofreading' || s == 'textcrosscheck' || s == 'crosscheck' || s == 'readytopost') &&
+            e.status != 'Done') {
+          e.status = 'Waiting';
+          _apiService.updateTaskInSupabase(e.taskId, {'Status': 'Waiting'});
         }
       }
     }
