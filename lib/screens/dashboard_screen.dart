@@ -2069,7 +2069,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                 ),
                 const SizedBox(height: 6),
               ],
-              if (task.notes.trim().isNotEmpty && !isDone) ...[
+              if (hasRevision && task.notes.trim().isNotEmpty && !isDone && task.status != 'Waiting') ...[
                 Container(
                   margin: const EdgeInsets.only(bottom: 8),
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
