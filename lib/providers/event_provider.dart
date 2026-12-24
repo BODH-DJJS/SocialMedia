@@ -512,7 +512,7 @@ class EventProvider with ChangeNotifier {
 
     const depsMap = <String, List<String>>{
       'editing': ['writing'],
-      'proofreading': ['editing', 'mediauploading', 'thumbnailcrosschecking'],
+      'proofreading': ['editing', 'mediacrosscheck', 'mediauploading', 'thumbnailcrosschecking'],
       'textcrosscheck': ['proofreading'],
       'thumbnailprocessing': ['thumbnailselection'],
       'thumbnailcrosschecking': ['thumbnailprocessing'],
