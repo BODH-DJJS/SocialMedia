@@ -611,14 +611,19 @@ class EventProvider with ChangeNotifier {
         } else if (s == currentNorm) {
           e.status = 'Waiting';
           _apiService.updateTaskInSupabase(e.taskId, {'Status': 'Waiting'});
-        } else if (targetNorm == 'proofreading' && (s == 'textcrosscheck' || s == 'crosscheck' || s == 'mediafinalcrosscheck' || s == 'mediafinalcrosschecking') && e.status != 'Done') {
-          e.status = 'Waiting';
-          _apiService.updateTaskInSupabase(e.taskId, {'Status': 'Waiting'});
-        } else if ((targetNorm == 'videoediting' || targetNorm == 'photoediting') &&
-            (s == 'mediacrosscheck' || s == 'mediauploading' || s == 'proofreading' || s == 'textcrosscheck' || s == 'crosscheck' || s == 'readytopost') &&
-            e.status != 'Done') {
-          e.status = 'Waiting';
-          _apiService.updateTaskInSupabase(e.taskId, {'Status': 'Waiting'});
+        } else if ((targetNorm == 'writing' && (s == 'editing' || s == 'proofreading' || s == 'textcrosscheck' || s == 'crosscheck' || s == 'readytopost')) ||
+            (targetNorm == 'editing' && (s == 'proofreading' || s == 'textcrosscheck' || s == 'crosscheck' || s == 'readytopost')) ||
+            (targetNorm == 'proofreading' && (s == 'textcrosscheck' || s == 'crosscheck' || s == 'mediafinalcrosscheck' || s == 'mediafinalcrosschecking' || s == 'readytopost')) ||
+            ((targetNorm == 'videoediting' || targetNorm == 'photoediting') &&
+                (s == 'mediacrosscheck' || s == 'mediauploading' || s == 'proofreading' || s == 'textcrosscheck' || s == 'crosscheck' || s == 'readytopost')) ||
+            (targetNorm == 'thumbnailselection' &&
+                (s == 'thumbnailprocessing' || s == 'thumbnailcrosschecking' || s == 'proofreading' || s == 'textcrosscheck' || s == 'crosscheck' || s == 'readytopost')) ||
+            (targetNorm == 'thumbnailprocessing' &&
+                (s == 'thumbnailcrosschecking' || s == 'proofreading' || s == 'textcrosscheck' || s == 'crosscheck' || s == 'readytopost'))) {
+          if (e.status != 'Done') {
+            e.status = 'Waiting';
+            _apiService.updateTaskInSupabase(e.taskId, {'Status': 'Waiting'});
+          }
         }
       }
     }
