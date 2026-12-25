@@ -303,7 +303,13 @@ class _SearchableUserPickerDialogState extends State<_SearchableUserPickerDialog
 
   @override
   Widget build(BuildContext context) {
-    final filteredUsers = widget.users.where((u) => _matchesUser(u, _searchQuery)).toList();
+    final seenEmails = <String>{};
+    final filteredUsers = widget.users.where((u) {
+      if (!_matchesUser(u, _searchQuery)) return false;
+      final em = (u['email'] ?? '').toString().trim().toLowerCase();
+      if (em.isNotEmpty && !seenEmails.add(em)) return false;
+      return true;
+    }).toList();
 
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
