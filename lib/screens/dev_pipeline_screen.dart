@@ -167,6 +167,12 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
       'group': 'Content',
     },
     {
+      'name': 'Posted',
+      'icon': Icons.check_circle_rounded,
+      'color': Color(0xFF2E7D32),
+      'group': 'Content',
+    },
+    {
       'name': 'Thumbnail Selection',
       'icon': Icons.image_search_rounded,
       'color': Color(0xFFF39C12),
@@ -284,6 +290,12 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
       'name': 'Ready to Post',
       'icon': Icons.send_rounded,
       'color': Color(0xFFE91E63),
+      'group': 'Content',
+    },
+    {
+      'name': 'Posted',
+      'icon': Icons.check_circle_rounded,
+      'color': Color(0xFF2E7D32),
       'group': 'Content',
     },
     {
