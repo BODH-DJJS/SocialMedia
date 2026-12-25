@@ -4671,7 +4671,24 @@ class _DevPipelineScreenState extends State<DevPipelineScreen> with SingleTicker
 
     final smAssignees = <String, Map<String, String>>{};
     for (final r in smRoles) {
-      smAssignees[r['role']!] = {'name': '', 'email': ''};
+      final roleName = r['role']!;
+      final roleKey = roleName.toLowerCase();
+      Map<String, dynamic>? firstMatch;
+      for (final u in users) {
+        final ur = (u['role'] ?? '').toString().toLowerCase();
+        if (ur.contains(roleKey)) {
+          firstMatch = u;
+          break;
+        }
+      }
+      if (firstMatch != null) {
+        smAssignees[roleName] = {
+          'name': (firstMatch['name'] ?? firstMatch['email'] ?? '').toString(),
+          'email': (firstMatch['email'] ?? '').toString(),
+        };
+      } else {
+        smAssignees[roleName] = {'name': '', 'email': ''};
+      }
     }
     String mediaMode = 'Both';
     bool isSubmitting = false;
