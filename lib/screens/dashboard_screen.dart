@@ -3185,6 +3185,12 @@ class _DashboardScreenState extends State<DashboardScreen>
                       onTap: () async {
                         final rawLink = (post['RawFolderLink'] ?? post['rawFolderLink'] ?? post['RawFolder'] ?? '').toString().trim();
                         final targetUrl = rawLink.isNotEmpty ? rawLink : folderLink;
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Opening Photos folder...'),
+                            duration: Duration(seconds: 4),
+                          ),
+                        );
                         try {
                           final resp = await ApiService().postData({
                             'action': 'getPhotosFolderUrl',
