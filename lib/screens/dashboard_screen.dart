@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'dart:async';
 import 'package:url_launcher/url_launcher.dart';
 import '../providers/auth_provider.dart';
+import '../services/api_service.dart';
 import '../providers/event_provider.dart';
 import '../models/event.dart';
 import 'package:shared_preferences/shared_preferences.dart';
