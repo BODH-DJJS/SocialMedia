@@ -3181,9 +3181,19 @@ class _DashboardScreenState extends State<DashboardScreen>
                       contentPadding: EdgeInsets.zero,
                       leading: const Icon(Icons.photo_library_outlined, color: Colors.blue),
                       title: const Text('Open Photos Folder', style: TextStyle(color: Colors.blue, decoration: TextDecoration.underline)),
-                      onTap: () {
+                      onTap: () async {
                         final rawLink = (post['RawFolderLink'] ?? post['rawFolderLink'] ?? post['RawFolder'] ?? '').toString().trim();
-                        openUrlInNewTab(rawLink.isNotEmpty ? rawLink : folderLink);
+                        final targetUrl = rawLink.isNotEmpty ? rawLink : folderLink;
+                        try {
+                          final resp = await ApiService().postData({
+                            'action': 'getPhotosFolderUrl',
+                            'url': targetUrl,
+                          });
+                          final resolved = (resp['url'] ?? '').toString().trim();
+                          openUrlInNewTab(resolved.isNotEmpty ? resolved : targetUrl);
+                        } catch (_) {
+                          openUrlInNewTab(targetUrl);
+                        }
                       },
                     ),
                     const Divider(),
