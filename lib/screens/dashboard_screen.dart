@@ -3179,10 +3179,11 @@ class _DashboardScreenState extends State<DashboardScreen>
                     ListTile(
                       dense: true,
                       contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.folder, color: Colors.blue),
-                      title: const Text('Open Date Folder', style: TextStyle(color: Colors.blue, decoration: TextDecoration.underline)),
+                      leading: const Icon(Icons.photo_library_outlined, color: Colors.blue),
+                      title: const Text('Open Photos Folder', style: TextStyle(color: Colors.blue, decoration: TextDecoration.underline)),
                       onTap: () {
-                        openUrlInNewTab(folderLink);
+                        final rawLink = (post['RawFolderLink'] ?? post['rawFolderLink'] ?? post['RawFolder'] ?? '').toString().trim();
+                        openUrlInNewTab(rawLink.isNotEmpty ? rawLink : folderLink);
                       },
                     ),
                     const Divider(),
@@ -4232,7 +4233,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                           if (pLink.isNotEmpty)
                             IconButton(
                               icon: const Icon(Icons.folder, size: 18, color: Colors.blue),
-                              tooltip: 'Open Date Folder',
+                              tooltip: 'Open Photos Folder',
                               onPressed: () => openUrlInNewTab(pLink),
                             ),
                         ],
