@@ -1353,8 +1353,8 @@ class _DashboardScreenState extends State<DashboardScreen>
   Widget _buildKanbanBoard(EventProvider provider) {
     final auth = context.read<AuthProvider>();
     final userRole = (auth.role ?? '').toLowerCase();
-    final isSisterHead = userRole.contains('creative head - zone 1') && !userRole.contains('admin');
-    final isBrotherHead = userRole.contains('creative head - zone 2') && !userRole.contains('admin');
+    final isSisterHead = (userRole.contains('creative head - sister') || userRole.contains('creative head - zone 1')) && !userRole.contains('admin');
+    final isBrotherHead = (userRole.contains('creative head - brother') || userRole.contains('creative head - zone 2')) && !userRole.contains('admin');
 
     Map<String, String>? userGroupMap;
     if (isSisterHead || isBrotherHead) {
